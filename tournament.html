@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GO ROBOT • Tournament Arena</title>
+<link rel="stylesheet" href="arena.css">
+<script defer src="arena-config.js"></script>
+<script defer src="arena.js"></script>
+</head>
+<body>
+<header>
+<a id="back" href="watch.html#tn" title="กลับหน้าคะแนน"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><path fill="#47f3dd" d="M4 10 13 3h31l-6 9H16l-5 8v13h16l5-8H19l5-8h21L30 42H3z"/></svg><strong>GO ROBOT<small>CHALLENGE 2026</small></strong></a>
+<nav><a id="bracketLink" href="#bracket">ทัวร์นาเมนต์</a><a id="liveLink" href="#live"><i></i>กล้องสด</a></nav>
+<button id="full" title="เต็มจอ" aria-label="เต็มจอ"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<main>
+<div class="title"><h1 id="heading">TOURNAMENT</h1><div id="health" role="status">กำลังเชื่อมต่อ…</div></div>
+<section id="board" aria-label="สายการแข่งขัน">
+<div id="tree"></div>
+<div id="medals"></div>
+</section>
+<section id="live" hidden>
+<div id="screen">
+<div id="waiting"><svg width="72" height="72" viewBox="0 0 60 60" stroke="currentColor" stroke-width="3" fill="none"><rect x="4" y="14" rx="6" width="34" height="32"/><path d="m38 25 17-9v28L38 34z"/></svg><h2 id="message">รอสัญญาณจากสนาม</h2><p id="detail">เมื่อผู้จัดเพิ่มลิงก์ถ่ายทอดสด ภาพจะปรากฏที่นี่</p></div>
+<video id="video" muted autoplay playsinline hidden></video><div id="player" hidden></div>
+<div id="bug" hidden>● &nbsp; FIELD CAM</div>
+</div>
+<div class="tools"><button id="camera">เปิดกล้องเครื่องนี้</button><select id="devices" hidden aria-label="เลือกกล้อง"></select><button id="stop" hidden>ปิดกล้อง</button><span>กล้องเครื่องนี้แสดงเฉพาะจอนี้ ไม่ส่งภาพหรือเสียงออกไป</span></div>
+</section>
+<footer><a href="watch.html#tn">← กลับหน้าคะแนน</a><button id="replay" hidden>ดูเอฟเฟกต์ผู้ชนะอีกครั้ง</button><span id="rankStatus"></span></footer>
+</main>
+<template id="cup"><svg class="cup" viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="gold"><stop stop-color="#d88829"/><stop offset=".4" stop-color="#fff3b0"/><stop offset="1" stop-color="#f4a52c"/></linearGradient></defs><path d="M33 18H9q0 40 35 40m43-40h24q0 40-35 40" stroke="#ffcd65" stroke-width="7" fill="none"/><path fill="url(#gold)" d="M27 8h66q0 54-27 61v13l19 7v9H35v-9l19-7V69Q27 62 27 8Z"/><path fill="#8b4b1b" d="m60 20 5 11 12 1-9 9 2 12-10-6-11 6 3-12-9-9 12-1z"/><path fill="#ffdc84" d="M29 100h62v6H29z"/></svg></template>
+<div id="celebrate" hidden role="status"><div id="sparks"></div><div class="hero"><div id="trophy"></div><b id="award"></b><strong id="champ"></strong><small>GO ROBOT &nbsp; / &nbsp; CHALLENGE 2026</small></div><button id="dismiss" aria-label="ปิดเอฟเฟกต์">×</button></div>
+</body></html>

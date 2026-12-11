@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GO ROBOT CHALLENGE 2026 - ESSENTIAL & iDekTep</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --bg:#080d21;
+ --text:#f4f8ff;
+ --dim:#8ea4c4;
+ --neon:#2edcff;
+ --neon2:#1e7bff;
+ --violet:#b17dff;
+ --gold:#ffc400;
+ --gold1:#ffe27a;
+ --gold2:#ff9d00;
+ --silver:#c8d2dc;
+ --bronze:#e97816;
+ --best-green:#86efac;
+}
+
+html,body{margin:0;min-height:100%}
+
+body{
+ font-family:'Kanit',Tahoma,sans-serif;
+ color:var(--text);
+ font-variant-numeric:tabular-nums;
+ min-height:100vh;
+ background:
+ radial-gradient(circle at 50% 38%,rgba(31,94,153,.22),transparent 42%),
+ linear-gradient(135deg,#080d21 0%,#0c1430 48%,#111e3b 100%);
+ background-attachment:fixed;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ background:
+ linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+ background-size:42px 42px;
+ mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 85%);
+}
+
+.topbar,.stripe,.page{position:relative;z-index:1}
+
+/* HEADER */
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:24px;
+ padding:18px 36px;
+}
+
+.brand{display:flex;align-items:center;gap:22px}
+
+.logo{
+ height:112px;
+ width:auto;
+ display:block;
+}
+
+.topbar h1{
+ margin:0;
+ font-family:'Orbitron','Kanit',sans-serif;
+ font-weight:900;
+ font-size:clamp(22px,3vw,44px);
+ letter-spacing:.08em;
+ line-height:1.1;
+ background:linear-gradient(90deg,#fff,#2edcff 55%,#1e7bff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+}
+
+.topbar p{
+ margin:8px 0 0;
+ font-size:16px;
+ color:#7fb4e6;
+}
+
+.right{
+ display:flex;
+ align-items:center;
+ gap:16px;
+}
+
+.live{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:15px;
+ font-weight:600;
+ padding:10px 26px;
+ background:rgba(46,220,255,.12);
+ color:#cfeeff;
+ clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+}
+
+.live-tag{
+ font-family:'Orbitron';
+ font-size:13px;
+ font-weight:900;
+ color:#fff;
+}
+
+.dot{
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ background:#22e07a;
+ box-shadow:0 0 4px rgba(34,224,122,.45);
+ animation:blink 1.6s infinite;
+}
+
+@keyframes blink{50%{opacity:.25}}
+
+#updateTime{font-size:13px;color:#9fd8ee}
+
+.fs{
+ border:1px solid rgba(46,220,255,.55);
+ background:rgba(46,220,255,.12);
+ color:#cfeeff;
+ width:44px;
+ height:44px;
+ font-size:18px;
+ cursor:pointer;
+}
+
+.fs:hover{background:rgba(46,220,255,.3)}
+
+.stripe{
+ height:3px;
+ background:linear-gradient(90deg,transparent,#2edcff 18%,#1e7bff 50%,#2edcff 82%,transparent);
+}
+
+/* PAGE */
+
+.page{
+ max-width:1800px;
+ margin:0 auto;
+ padding:30px 36px 46px;
+}
+
+.boards{
+ display:grid;
+ grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+ gap:30px;
+ align-items:stretch;
+}
+
+/* BOARD */
+
+.board{
+ --cut:22px;
+ position:relative;
+ isolation:isolate;
+ padding-bottom:16px;
+}
+
+.board:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-2;
+ background:linear-gradient(135deg,rgba(var(--cr),1),rgba(var(--cr),.35) 55%,rgba(var(--cr),.9));
+ clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+}
+
+.board:after{
+ content:"";
+ position:absolute;
+ inset:2px;
+ z-index:-1;
+ background:
+ radial-gradient(circle at 50% 0,rgba(var(--cr),.12),transparent 55%),
+ linear-gradient(180deg,rgba(14,32,66,.96),rgba(7,18,40,.98));
+ clip-path:polygon(calc(var(--cut) - 2px) 0,100% 0,100% calc(100% - var(--cut) + 2px),calc(100% - var(--cut) + 2px) 100%,0 100%,0 calc(var(--cut) - 2px));
+}
+
+.idek{
+ --cr:177,125,255;
+ --ac:rgba(177,125,255,.6);
+}
+
+.wedo{
+ --cr:255,196,0;
+ --ac:rgba(255,196,0,.62);
+}
+
+.board-title{
+ display:flex;
+ align-items:center;
+ gap:18px;
+ padding:20px 26px 16px;
+ margin:2px 2px 0;
+ background:linear-gradient(90deg,rgba(var(--cr),.2),transparent 75%);
+}
+
+.board-title:before{
+ content:"";
+ width:10px;
+ height:38px;
+ background:rgb(var(--cr));
+ transform:skewX(-18deg);
+}
+
+.board-title h2{
+ margin:0;
+ font-family:'Orbitron','Kanit',sans-serif;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:.14em;
+ color:#fff;
+}
+
+.board-title span{
+ margin-left:auto;
+ font-size:14px;
+ color:#eaffff;
+ padding:6px 22px;
+ background:rgba(var(--cr),.2);
+}
+
+/* RANK BUTTON */
+
+.rank-btn{
+ margin-left:12px;
+ font-family:'Orbitron','Kanit',sans-serif;
+ font-weight:700;
+ font-size:14px;
+ letter-spacing:.1em;
+ color:#1a0b33;
+ background:linear-gradient(135deg,#e0c7ff,#b17dff);
+ border:0;
+ padding:7px 22px;
+ cursor:pointer;
+ clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+}
+
+.rank-btn:hover{filter:brightness(1.12)}
+.rank-btn:disabled{opacity:.5;cursor:default}
+
+.rank-btn.on{
+ background:linear-gradient(135deg,#bbf7d0,#86efac);
+ color:#14532d;
+}
+
+/* TABLE */
+
+.head,.team{
+ display:grid;
+ align-items:center;
+}
+
+.idek .head,.idek .team{
+ grid-template-columns:72px 130px 330px 1fr 1fr;
+}
+
+.head{
+ margin:6px 14px 0;
+ padding-left:6px;
+ color:#9fd8ee;
+ font-size:17px;
+ font-weight:600;
+ border-bottom:2px solid rgba(var(--cr),.6);
+}
+
+.head>div{padding:10px 14px}
+.head .r{text-align:right}
+.head .c{text-align:center}
+
+.head small{
+ display:block;
+ font-size:11px;
+ opacity:.7;
+}
+
+.team{
+ --tc:14px;
+ min-height:84px;
+ margin:7px 14px 0;
+ border-left:6px solid var(--rc,var(--ac));
+ background:
+ repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),
+ linear-gradient(90deg,rgba(27,65,128,.55),rgba(13,33,71,.35));
+ clip-path:polygon(var(--tc) 0,100% 0,100% calc(100% - var(--tc)),calc(100% - var(--tc)) 100%,0 100%,0 var(--tc));
+}
+
+.team>div{padding:8px 14px}
+
+.team-name{
+ font-size:30px;
+ font-weight:700;
+}
+
+.member{
+ font-size:30px;
+ color:#cdd7f5;
+}
+
+.score{
+ font-family:'Orbitron','Kanit',sans-serif;
+ font-size:32px;
+ font-weight:900;
+ text-align:right;
+ color:#eaffff;
+ letter-spacing:.06em;
+}
+
+.rank{display:flex}
+
+.rank-badge{
+ width:54px;
+ height:54px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ font-family:'Orbitron';
+ font-size:22px;
+ font-weight:900;
+ color:#cfeeff;
+ background:rgba(46,220,255,.18);
+ clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+}
+
+/* TOP 3 */
+
+.top-1{
+ --rc:var(--gold);
+ background:linear-gradient(90deg,rgba(255,196,0,.32),rgba(107,74,0,.16),rgba(13,33,71,.3));
+}
+
+.top-2{
+ --rc:var(--silver);
+ background:linear-gradient(90deg,rgba(200,210,220,.26),rgba(80,92,110,.14),rgba(13,33,71,.3));
+}
+
+.top-3{
+ --rc:var(--bronze);
+ background:linear-gradient(90deg,rgba(233,120,22,.28),rgba(90,45,10,.16),rgba(13,33,71,.3));
+}
+
+.top-1 .rank-badge{
+ background:linear-gradient(135deg,var(--gold1),var(--gold2));
+ color:#2b1b00;
+}
+
+.top-2 .rank-badge{
+ background:linear-gradient(135deg,#f1f5f8,#8a97a5);
+ color:#101826;
+}
+
+.top-3 .rank-badge{
+ background:linear-gradient(135deg,#f6b877,#c0661c);
+ color:#2b1300;
+}
+
+.top-1 .team-name{color:#fff3c4}
+.top-1 .score{color:var(--gold1)}
+
+.loading{
+ padding:40px;
+ text-align:center;
+ color:#7fb4e6;
+ font-size:17px;
+}
+
+/* iDEKTEP ROUNDS */
+
+.team>.rd{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ margin:6px;
+ padding:10px 10px 8px;
+ border-radius:8px;
+ border:1px solid rgba(255,255,255,.14);
+ background:rgba(8,20,45,.5);
+ position:relative;
+}
+
+.rd .rs{
+ font-family:'Orbitron','Kanit',sans-serif;
+ font-size:34px;
+ font-weight:900;
+ line-height:1.05;
+ letter-spacing:.08em;
+ padding-top:2px;
+}
+
+.rd .rt{
+ font-size:22px;
+ color:#b8caea;
+ letter-spacing:.03em;
+ margin-top:2px;
+}
+
+/* BEST ROUND - LIGHT GREEN */
+
+.idek .team>.rd.best{
+ background:rgba(134,239,172,.20);
+ padding-top:17px;
+}
+
+.idek .rd.best .rs{
+ color:#bbf7d0;
+ text-shadow:none;
+}
+
+.idek .rd.best .rt{
+ color:#dcfce7;
+}
+
+.idek .rd.best:after{
+ content:"★ ดีที่สุด";
+ position:absolute;
+ top:3px;
+ right:5px;
+ font-size:8px;
+ font-weight:700;
+ background:#86efac;
+ color:#14532d;
+ padding:0 6px;
+ line-height:11px;
+ clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);
+}
+
+/* WEDO */
+
+.wedo{
+ display:flex;
+ flex-direction:column;
+}
+
+.wedo #wedoData{
+ flex:1;
+ display:flex;
+ flex-direction:column;
+}
+
+.wedo .head{min-height:64px}
+
+.wedo .head,.wedo .team{
+ grid-template-columns:60px 92px minmax(120px,1fr) 100px;
+}
+
+.wedo .team{
+ flex:1 1 0;
+ min-height:78px;
+ max-height:100px;
+}
+
+.wedo .team-name{font-size:26px}
+.wedo .member{font-size:30px}
+
+.wedo .score{
+ font-size:30px;
+ color:#fff3c6;
+}
+
+.wedo .rank-badge{
+ width:48px;
+ height:48px;
+ font-size:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:1150px){
+ .boards{grid-template-columns:1fr}
+}
+
+@media(max-width:700px){
+ .topbar{padding:12px 14px}
+ .topbar p{display:none}
+ .logo{height:58px}
+ .brand{gap:12px}
+ .live{padding:7px 16px;font-size:12px}
+ .page{padding:16px 10px 30px}
+ .fs{display:none}
+ .board{--cut:14px}
+
+ .idek .head,.idek .team{
+  grid-template-columns:40px 56px minmax(0,1fr) 64px 64px;
+ }
+
+ .wedo .head,.wedo .team{
+  grid-template-columns:40px 56px minmax(60px,1fr) 56px;
+ }
+
+ .head{font-size:12px;margin:4px 8px 0}
+ .head>div,.team>div{padding:6px}
+
+ .team{
+  --tc:9px;
+  min-height:60px;
+  margin:6px 8px 0;
+ }
+
+ .team-name{font-size:15px}
+ .member{font-size:14px}
+ .score{font-size:18px}
+
+ .wedo .head{min-height:0}
+
+ .wedo .team{
+  min-height:60px;
+  max-height:none;
+  flex:none;
+ }
+
+ .wedo .team-name{font-size:15px}
+ .wedo .member{font-size:14px}
+ .wedo .score{font-size:17px}
+
+ .rank-badge,.wedo .rank-badge{
+  width:34px;
+  height:34px;
+  font-size:14px;
+ }
+
+ .board-title{padding:14px 14px 10px}
+ .board-title h2{font-size:20px}
+ .board-title span{font-size:11px;padding:4px 14px}
+
+ .rank-btn{font-size:11px;padding:5px 12px;margin-left:6px}
+
+ .rd .rs{font-size:16px}
+ .rd .rt{font-size:12px}
+
+ .team>.rd{
+  margin:3px 2px;
+  padding:4px 2px;
+ }
+
+ .idek .team>.rd.best{padding:9px 3px 3px}
+
+ .idek .rd.best:after{
+  content:"★";
+  font-size:9px;
+  padding:0 5px;
+  right:2px;
+ }
+}
+
+/* FULL SCREEN DISPLAY */
+
+@media(min-width:1151px){
+
+ html,body{
+  height:100%;
+  overflow:hidden;
+ }
+
+ body{
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+ }
+
+ .topbar{
+  padding:4px 20px;
+  min-height:0;
+  flex:0 0 auto;
+ }
+
+ .logo{height:44px}
+
+ .topbar h1{
+  font-size:clamp(18px,1.5vw,26px);
+ }
+
+ .topbar p{
+  margin-top:0;
+  font-size:11px;
+ }
+
+ .live{padding:5px 18px;font-size:13px}
+ #updateTime{font-size:12px}
+
+ .fs{width:34px;height:34px;font-size:15px}
+
+ .stripe{
+  height:2px;
+  flex:0 0 auto;
+ }
+
+ .page{
+  max-width:none;
+  width:100%;
+  padding:8px 16px 10px;
+  flex:1 1 auto;
+  height:auto;
+  min-height:0;
+  overflow:hidden;
+ }
+
+ .boards{
+  height:100%;
+  min-height:0;
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  gap:12px;
+ }
+
+ .board{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  padding-bottom:6px;
+ }
+
+ .board-title{
+  padding:4px 14px 4px;
+  gap:12px;
+  flex:0 0 auto;
+ }
+
+ .board-title h2{
+  font-size:clamp(16px,1.3vw,22px);
+ }
+
+ .board-title:before{
+  height:20px;
+  width:6px;
+ }
+
+ .board-title span{
+  font-size:12px;
+  padding:3px 14px;
+ }
+
+ .rank-btn{
+  font-size:clamp(10px,.8vw,12px);
+  padding:3px 14px;
+ }
+
+ .head{
+  flex:0 0 auto;
+  font-size:clamp(11px,.8vw,14px);
+  margin:2px 8px 0;
+ }
+
+ .head>div{padding:3px 8px}
+
+ .head small{font-size:9px;line-height:1.1}
+
+ #idektepData,#wedoData{
+  min-height:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  scrollbar-width:none;
+ }
+
+ #idektepData::-webkit-scrollbar,
+ #wedoData::-webkit-scrollbar{
+  display:none;
+ }
+
+ .team,.wedo .team{
+  min-height:0;
+  max-height:none;
+  flex:1 1 0;
+  margin:4px 8px 0;
+ }
+
+ .team>div{
+  padding:3px 8px;
+  min-width:0;
+ }
+
+ .idek .head,.idek .team{
+  grid-template-columns:
+  minmax(48px,.55fr)
+  minmax(70px,.85fr)
+  minmax(130px,2.2fr)
+  minmax(85px,1.15fr)
+  minmax(85px,1.15fr);
+ }
+
+ .wedo .head,.wedo .team{
+  grid-template-columns:
+  minmax(42px,.65fr)
+  minmax(65px,.85fr)
+  minmax(100px,2fr)
+  minmax(65px,.85fr);
+ }
+
+ .team-name,.wedo .team-name{
+  font-size:clamp(15px,1.35vw,25px);
+ }
+
+ .member,.wedo .member{
+  font-size:clamp(15px,1.35vw,25px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+ }
+
+ .score,.wedo .score{
+  font-size:clamp(18px,1.55vw,29px);
+ }
+
+ .rank-badge,.wedo .rank-badge{
+  width:clamp(29px,3vw,44px);
+  height:clamp(29px,3vw,44px);
+  font-size:clamp(14px,1.1vw,20px);
+ }
+
+ .idek .team>.rd{
+  min-height:0;
+  height:calc(100% - 6px);
+  align-self:center;
+  margin:3px 4px;
+  padding:3px 7px;
+  gap:2px;
+  justify-content:center;
+  overflow:hidden;
+ }
+
+ .idek .team>.rd.best{
+  padding:12px 7px 3px;
+ }
+
+ .idek .rd .rs{
+  font-size:clamp(17px,1.55vw,27px);
+  line-height:1.06;
+  padding:0;
+  margin:0;
+  flex-shrink:0;
+ }
+
+ .idek .rd .rt{
+  font-size:clamp(12px,.9vw,16px);
+  line-height:1.15;
+  margin:0;
+  flex-shrink:0;
+ }
+
+ .idek .rd.best:after{
+  top:2px;
+  right:4px;
+  line-height:10px;
+  font-size:7px;
+  padding:0 5px;
+ }
+
+ .wedo .head{min-height:0}
+}
+
+@media(max-width:1150px) and (min-width:701px){
+ .page{max-width:100%;padding:16px 18px}
+ .boards{gap:16px}
+ .idek .head,.idek .team{
+  grid-template-columns:60px 85px minmax(130px,1fr) 120px 120px;
+ }
+ .idek .team>.rd.best{padding:9px 3px 3px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .dot{animation:none}
+}
+
+html{scrollbar-width:none}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar{display:none}
+
+/* ===== RANK REVEAL ===== */
+
+#reveal{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;overflow:hidden;color:#fff;
+ background:radial-gradient(circle at 50% 65%,#17306a 0,#070b1c 62%,#03050f 100%);opacity:0;transition:opacity .6s}
+#reveal.show{display:flex}
+#reveal.in{opacity:1}
+#reveal:before{content:"";position:absolute;inset:-60%;
+ background:conic-gradient(from 0deg at 50% 62%,transparent 0 8%,rgba(46,220,255,.11) 10%,transparent 14% 33%,rgba(177,125,255,.11) 35%,transparent 39% 58%,rgba(46,220,255,.11) 60%,transparent 64% 83%,rgba(255,196,0,.09) 85%,transparent 89%);
+ animation:rvspin 20s linear infinite}
+#reveal:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:42px 42px}
+@keyframes rvspin{to{transform:rotate(360deg)}}
+
+#fx{position:absolute;inset:0;z-index:5;pointer-events:none}
+.rv-flash{position:absolute;inset:0;z-index:7;background:#fff;opacity:0;pointer-events:none}
+@keyframes flash{0%{opacity:var(--fo,.8)}100%{opacity:0}}
+.rv-ctrl{position:absolute;top:14px;right:16px;z-index:9;display:flex;gap:8px}
+.rv-ctrl button{font-family:'Kanit',sans-serif;font-size:14px;color:#cfeeff;background:rgba(46,220,255,.14);
+ border:1px solid rgba(46,220,255,.5);padding:6px 16px;cursor:pointer}
+.rv-ctrl button:hover{background:rgba(46,220,255,.3)}
+
+.rv-head{position:relative;z-index:2;margin-top:3vh;text-align:center}
+.rv-head small{font-family:'Orbitron',sans-serif;letter-spacing:.4em;color:var(--neon);font-size:clamp(10px,1.6vh,16px)}
+.rv-head h2{margin:.4vh 0;font-family:'Orbitron','Kanit',sans-serif;font-weight:900;letter-spacing:.12em;font-size:clamp(22px,5.5vh,58px);
+ background:linear-gradient(90deg,#fff,#b17dff 55%,#2edcff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rv-head p{margin:0;min-height:1.5em;color:#9fd8ee;font-size:clamp(14px,2.6vh,26px);animation:rvblink 1.2s ease-in-out infinite}
+@keyframes rvblink{50%{opacity:.45}}
+
+.rv-count{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none;
+ font-family:'Orbitron',sans-serif;font-weight:900;font-size:min(38vh,38vw)}
+.rv-count span{position:relative;display:inline-block;text-shadow:0 0 50px var(--neon),0 0 12px #fff;animation:cnt .95s ease-out forwards}
+.rv-count span:after{content:"";position:absolute;inset:-14%;border:5px solid var(--neon);border-radius:50%;animation:ring .95s ease-out forwards}
+@keyframes cnt{0%{transform:scale(2.6);opacity:0}22%{transform:scale(1);opacity:1}75%{opacity:1}100%{transform:scale(.7);opacity:0}}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+.rv-stage{position:relative;z-index:3;flex:1;min-height:0;width:min(1100px,96vw);display:flex;align-items:flex-end;justify-content:center;
+ gap:1.2vw;padding-bottom:4vh;opacity:0;transition:opacity .7s}
+.rv-stage.on{opacity:1}
+#reveal.shake .rv-stage{animation:rvshake .45s}
+@keyframes rvshake{0%,100%{transform:none}20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,4px)}}
+
+.pod{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.pod.p1{--c:255,196,0;--h:clamp(150px,34vh,400px)}
+.pod.p2{--c:200,210,220;--h:clamp(110px,24vh,290px)}
+.pod.p3{--c:233,120,22;--h:clamp(80px,15vh,190px)}
+
+.pblock{height:var(--h);transform-origin:bottom;display:flex;justify-content:center;align-items:flex-start;padding-top:1.5vh;
+ font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(36px,9vh,110px);color:rgba(255,255,255,.2);
+ background:rgba(255,255,255,.04);border:2px dashed rgba(255,255,255,.2);border-bottom:0}
+.pod.tease .pblock{animation:tease .7s ease-in-out infinite}
+@keyframes tease{50%{border-color:#ffc400;color:#ffc400;box-shadow:0 0 50px rgba(255,196,0,.6)}}
+.pod.up .pblock{border:2px solid rgb(var(--c));border-bottom:0;color:#fff;text-shadow:0 0 20px rgba(var(--c),.9);
+ background:linear-gradient(180deg,rgba(var(--c),.9),rgba(var(--c),.25));box-shadow:0 0 40px rgba(var(--c),.4);
+ animation:blockUp .85s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes blockUp{0%{transform:scaleY(.12);filter:brightness(2.2)}100%{transform:scaleY(1);filter:none}}
+
+.pcard{margin-bottom:10px;padding:1vh 8px;text-align:center;border-radius:10px;opacity:0;transform:translateY(-70px) scale(.6);
+ background:rgba(10,20,50,.88);border:2px solid rgb(var(--c));box-shadow:0 0 34px rgba(var(--c),.5)}
+.pod.up .pcard{animation:cardIn .75s .25s cubic-bezier(.2,1.5,.4,1) forwards}
+.pod.p1.up .pcard{animation:cardIn .75s .25s cubic-bezier(.2,1.5,.4,1) forwards,glow 1.6s 1.2s ease-in-out infinite}
+@keyframes cardIn{to{opacity:1;transform:none}}
+@keyframes glow{50%{box-shadow:0 0 70px rgba(255,196,0,.85)}}
+.pcard .crown{font-size:clamp(24px,6vh,60px);line-height:1;animation:crown 1.6s ease-in-out infinite}
+@keyframes crown{50%{transform:translateY(-6px) rotate(-5deg)}}
+.pcard .medal{font-family:'Orbitron',sans-serif;letter-spacing:.3em;color:rgb(var(--c));font-size:clamp(10px,1.6vh,16px)}
+.pcard .tn{font-weight:700;line-height:1.1;word-break:break-word;font-size:clamp(15px,min(4.2vh,3.2vw),44px)}
+.pcard .mb{color:#cdd7f5;font-size:clamp(12px,2.2vh,24px);word-break:break-word}
+.pcard .sc{font-family:'Orbitron',sans-serif;font-weight:900;color:rgb(var(--c));font-size:clamp(20px,5vh,56px)}
+.pcard .tm{color:#b8caea;font-size:clamp(12px,2.2vh,22px)}
+
+.idek.rank-in .rank-badge{animation:badgePop .8s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes badgePop{0%{transform:scale(0) rotate(-90deg)}100%{transform:none}}
+
+
+/* ===== REVEAL v2 ===== */
+.rv-ctrl{top:26px;right:34px}
+
+.rv-scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:2;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(46,220,255,.7),transparent);box-shadow:0 0 18px rgba(46,220,255,.6);
+ animation:rvscan 5s linear infinite}
+@keyframes rvscan{to{transform:translateY(100vh)}}
+.hc{position:absolute;z-index:2;width:44px;height:44px;border:0 solid rgba(46,220,255,.7);pointer-events:none}
+.hc.c1{left:16px;top:16px;border-width:3px 0 0 3px}
+.hc.c2{right:16px;top:16px;border-width:3px 3px 0 0}
+.hc.c3{left:16px;bottom:16px;border-width:0 0 3px 3px}
+.hc.c4{right:16px;bottom:16px;border-width:0 3px 3px 0}
+
+/* ranks 4-10 */
+.rv-list{position:absolute;z-index:3;left:50%;top:17vh;bottom:4vh;width:min(1000px,94vw);transform:translateX(-50%);
+ display:none;flex-direction:column;gap:1.2vh;justify-content:center}
+.rv-list.on{display:flex}
+.mrow{--c:177,125,255;position:relative;flex:1 1 0;max-height:min(11vh,84px);display:grid;
+ grid-template-columns:clamp(46px,7vw,84px) 1.3fr 1.5fr 1.2fr;align-items:center;gap:1vw;padding:0 2vw 0 .6vw;
+ border-left:6px solid rgb(var(--c));background:linear-gradient(90deg,rgba(var(--c),.3),rgba(13,33,71,.88));
+ clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+ opacity:0;transform:translateX(-120px) skewX(-8deg)}
+.mrow.in{opacity:1;transform:none;transition:transform .55s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.mrow.out{opacity:0;transform:translateX(120%) skewX(8deg);filter:blur(6px);
+ transition:transform .7s cubic-bezier(.6,0,.9,.4),opacity .6s,filter .6s}
+.mrow .mr{font-family:'Orbitron',sans-serif;font-weight:900;text-align:center;color:#e0c7ff;font-size:clamp(20px,4.2vh,40px)}
+.mrow.lock .mr{color:#fff;text-shadow:0 0 14px #b17dff;animation:lockPop .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes lockPop{0%{transform:scale(2.2);opacity:.3}100%{transform:none;opacity:1}}
+.mrow .mn{font-weight:700;font-size:clamp(15px,3.4vh,32px)}
+.mrow .mm{color:#cdd7f5;font-size:clamp(13px,2.8vh,26px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .ms{text-align:right;font-family:'Orbitron',sans-serif;font-weight:900;color:#eaffff;font-size:clamp(16px,3.4vh,32px)}
+.mrow .ms small{display:block;font-family:'Kanit',sans-serif;font-weight:400;font-size:.55em;color:#b8caea}
+@media(max-width:700px){
+ .mrow{grid-template-columns:44px 1fr 90px}
+ .mrow .mm{display:none}
+}
+
+/* podium extras */
+.pod{position:relative;isolation:isolate;transition:opacity .6s,filter .6s}
+.rv-stage.focus .pod:not(.p1){opacity:.3;filter:blur(2px)}
+.beam{position:absolute;left:-30%;right:-30%;bottom:0;height:95vh;z-index:-1;opacity:0;pointer-events:none;transition:opacity .8s;
+ background:linear-gradient(to top,rgba(var(--c),.42),transparent 80%);clip-path:polygon(38% 100%,62% 100%,100% 0,0 0)}
+.pod.up .beam{opacity:1}
+.pod.p1.up .beam{animation:beamPulse 2s ease-in-out infinite}
+@keyframes beamPulse{50%{opacity:.55}}
+.shock{position:absolute;left:50%;bottom:var(--h);width:20px;height:20px;border:3px solid rgb(var(--c));border-radius:50%;
+ transform:translate(-50%,50%);opacity:0;pointer-events:none}
+.pod.up .shock{animation:shock 1s ease-out}
+@keyframes shock{0%{width:20px;height:20px;opacity:.95}100%{width:70vmin;height:70vmin;opacity:0}}
+.pod.p1 .tn{font-size:clamp(18px,min(5.4vh,4vw),58px)}
+
+/* ===== CHAMPIONSHIP ARENA · podium redesign ===== */
+#reveal{
+ background:
+  radial-gradient(ellipse at 50% 84%,rgba(80,49,157,.48),transparent 49%),
+  radial-gradient(ellipse at 17% 35%,rgba(10,126,200,.2),transparent 43%),
+  radial-gradient(ellipse at 83% 30%,rgba(173,93,236,.17),transparent 40%),
+  linear-gradient(180deg,#020615 0%,#07122b 62%,#02050e 100%);
+}
+#reveal:before{inset:-45%;opacity:.65;animation-duration:34s}
+#reveal:after{background-size:52px 52px;opacity:.35;mask-image:linear-gradient(to bottom,transparent 15%,#000 100%)}
+.rv-floor{position:absolute;z-index:1;left:-12%;right:-12%;bottom:-19vh;height:47vh;pointer-events:none;
+ transform:perspective(600px) rotateX(63deg);transform-origin:bottom;
+ background:repeating-linear-gradient(90deg,rgba(80,170,255,.14) 0 2px,transparent 2px 9%),
+ repeating-linear-gradient(0deg,rgba(80,170,255,.16) 0 2px,transparent 2px 18%);
+ border-top:2px solid rgba(130,192,255,.32);opacity:.45}
+.rv-ambient{position:absolute;z-index:1;bottom:0;pointer-events:none;width:45vw;height:100vh;
+ background:linear-gradient(0deg,rgba(49,148,255,.2),transparent 70%);opacity:.65;
+ clip-path:polygon(47% 100%,53% 100%,100% 0,0 0);filter:blur(8px);transform-origin:bottom center}
+.rv-ambient.left{left:-18vw;transform:rotate(-19deg)}
+.rv-ambient.right{right:-18vw;transform:rotate(19deg);background:linear-gradient(0deg,rgba(187,83,255,.24),transparent 70%)}
+.rv-head{margin-top:clamp(20px,3vh,38px);width:92vw}
+.rv-head small{display:inline-block;color:#bdeaff;letter-spacing:.3em;font-size:clamp(9px,1.35vh,14px);
+ border:1px solid rgba(84,186,255,.42);background:rgba(25,75,142,.24);padding:5px 21px;border-radius:99px}
+.rv-head h2{font-family:'Orbitron','Kanit',sans-serif;letter-spacing:.08em;font-size:clamp(25px,5.4vh,61px);
+ background:linear-gradient(180deg,#fff 12%,#d1e3ff 42%,#8a7aff 90%);
+ -webkit-background-clip:text;background-clip:text;text-shadow:0 14px 50px rgba(90,115,255,.32)}
+.rv-head p{color:#c5d8ff;letter-spacing:.035em;font-weight:500}
+.rv-subline{height:2px;width:min(350px,38vw);margin:.7vh auto 0;
+ background:linear-gradient(90deg,transparent,#53a8ff,#bb8fff,transparent);box-shadow:0 0 15px #6c72ff}
+.rv-hero-word{position:absolute;left:0;right:0;bottom:33vh;text-align:center;z-index:1;pointer-events:none;
+ font-family:'Orbitron',sans-serif;letter-spacing:.19em;font-size:clamp(45px,12.5vw,210px);font-weight:900;
+ color:rgba(131,152,241,.035);user-select:none;white-space:nowrap}
+.rv-ctrl button{border-radius:9px;background:rgba(7,16,42,.65);backdrop-filter:blur(8px);transition:background .2s,border .2s}
+.rv-ctrl button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rv-stage{width:min(1320px,97vw);gap:clamp(9px,1.5vw,26px);padding-bottom:clamp(22px,4vh,44px);
+ perspective:1300px;align-items:flex-end}
+.pod{align-items:center;max-width:440px}
+.pod.p1{--c:255,200,75;--h:clamp(125px,32vh,370px);flex:1.12}
+.pod.p2{--c:183,209,235;--h:clamp(104px,23vh,285px)}
+.pod.p3{--c:238,151,91;--h:clamp(85px,17vh,230px)}
+.pod-halo{position:absolute;left:50%;bottom:calc(var(--h) + 35px);width:72%;aspect-ratio:1;z-index:-1;
+ border:2px solid rgba(var(--c),.55);box-shadow:0 0 38px rgba(var(--c),.25),inset 0 0 35px rgba(var(--c),.12);
+ border-radius:50%;transform:translate(-50%,25%) rotateX(64deg);opacity:0}
+.pod.up .pod-halo{opacity:1;animation:podHalo 4s ease-in-out infinite}
+@keyframes podHalo{50%{transform:translate(-50%,20%) rotateX(62deg) scale(1.14);opacity:.5}}
+.pod-rays{position:absolute;inset:-20% -15% 0;z-index:-2;opacity:0;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg at 50% 66%,rgba(var(--c),.21) 0deg,transparent 7deg,transparent 23deg);
+ mask-image:radial-gradient(ellipse at 50% 65%,transparent 5%,#000 33%,transparent 73%)}
+.pod.p1.up .pod-rays{opacity:.5;animation:rvspin 25s linear infinite}
+.pcard{width:100%;min-height:clamp(122px,19vh,215px);margin-bottom:clamp(7px,1.2vh,14px);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1px,.38vh,6px);
+ padding:clamp(9px,1.3vw,21px);border-radius:clamp(9px,1.1vw,18px);position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(28,36,78,.97),rgba(5,12,35,.97) 65%);
+ border:1.5px solid rgba(var(--c),.8);box-shadow:0 0 28px rgba(var(--c),.21),inset 0 1px rgba(255,255,255,.22)}
+.pcard:before{content:"";position:absolute;top:0;left:12%;right:12%;height:3px;
+ background:linear-gradient(90deg,transparent,rgb(var(--c)),transparent);box-shadow:0 0 19px rgb(var(--c))}
+.pcard:after{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;top:-130%;left:8%;pointer-events:none;
+ background:radial-gradient(circle,rgba(var(--c),.22),transparent 70%)}
+.pcard .crown{position:absolute;top:3px;left:8px;font-size:clamp(16px,2.9vh,32px);filter:drop-shadow(0 0 12px #f9bc54)}
+.pcard .medal{font-family:'Kanit',sans-serif;color:rgb(var(--c));font-size:clamp(11px,1.9vh,20px);
+ letter-spacing:.08em;font-weight:700}
+.pcard .tn{font-weight:800;text-align:center;font-size:clamp(17px,3vh,38px);line-height:1.1;
+ text-shadow:0 2px 17px rgba(var(--c),.27);max-width:100%;overflow-wrap:anywhere}
+.pod.p1 .tn{font-size:clamp(19px,3.6vh,45px)}
+.pcard .mb{font-size:clamp(11px,1.55vh,17px);line-height:1.25;max-height:2.6em;overflow:hidden;
+ color:#bfcbed;text-align:center;max-width:100%}
+.pod-stats{display:flex;gap:clamp(6px,1vw,14px);align-items:center;justify-content:center;flex-wrap:wrap;margin-top:2px}
+.pod-stats >span{font-size:clamp(10px,1.45vh,15px);color:#a7bbd7}
+.pcard .sc{font-family:'Orbitron',sans-serif;font-size:clamp(17px,3vh,34px);line-height:1;color:rgb(var(--c))}
+.pcard .tm{font-family:'Orbitron','Kanit',sans-serif;font-size:clamp(11px,1.9vh,18px);color:#ecf2ff}
+.pod-top{height:clamp(12px,2vh,24px);width:106%;flex-shrink:0;z-index:2;position:relative;
+ background:linear-gradient(180deg,rgba(60,83,141,.55),rgba(18,29,69,.93));border:1px dashed rgba(255,255,255,.21);
+ border-radius:7px 7px 2px 2px;transform:skewX(-5deg)}
+.pod.up .pod-top{border:2px solid rgb(var(--c));background:linear-gradient(90deg,rgba(var(--c),.58),rgba(var(--c),.95),rgba(var(--c),.55));
+ box-shadow:0 0 30px rgba(var(--c),.65),0 7px 24px rgba(var(--c),.34)}
+.pblock{width:100%;position:relative;overflow:hidden;border:1.5px dashed rgba(255,255,255,.19);
+ border-bottom:3px solid rgba(255,255,255,.18);border-radius:0 0 6px 6px;
+ padding:clamp(6px,1vh,12px) 0 0;align-items:center;flex-direction:column;justify-content:center;
+ color:rgba(255,255,255,.2);background:linear-gradient(148deg,rgba(40,66,130,.3),rgba(5,13,40,.74))}
+.pblock:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background:repeating-linear-gradient(-42deg,transparent 0 22px,rgba(255,255,255,.038) 22px 24px)}
+.pblock:after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:4px;opacity:.25;
+ background:rgb(var(--c));box-shadow:0 0 25px rgb(var(--c))}
+.pblock b{font-size:clamp(55px,12vh,145px);line-height:1;letter-spacing:-.09em;position:relative;
+ text-shadow:0 0 40px rgba(var(--c),.28)}
+.pod-rank-label{font-family:'Orbitron',sans-serif;font-size:clamp(8px,1.5vh,15px);letter-spacing:.28em;
+ color:rgba(255,255,255,.38);font-weight:800}
+.pod.up .pblock{background:linear-gradient(145deg,rgba(var(--c),.75) 0%,rgba(var(--c),.26) 38%,rgba(8,17,46,.98) 100%);
+ border:2px solid rgb(var(--c));border-bottom:4px solid rgb(var(--c));
+ box-shadow:0 0 32px rgba(var(--c),.38),inset 0 0 40px rgba(var(--c),.2)}
+.pod.up .pblock:after{opacity:1}
+.pod.up .pod-rank-label{color:rgba(255,255,255,.86)}
+.pod.p1.up .pblock{box-shadow:0 0 70px rgba(255,200,75,.5),inset 0 0 55px rgba(255,200,75,.26)}
+.pod.tease .pod-top{border-color:#ffdc7f;box-shadow:0 0 25px rgba(255,196,0,.45);animation:tease .7s ease-in-out infinite}
+.pod.tease .pblock{animation:tease .7s ease-in-out infinite}
+.rv-stage.suspense .pod.p1:not(.up) .pod-halo{opacity:.5;animation:podHalo 1.2s ease-in-out infinite}
+.rv-stage.focus .pod:not(.p1){opacity:.52;filter:saturate(.6) brightness(.75)}
+.rv-count{color:#f8e5a7;text-shadow:0 0 60px #ffc84b}
+.rv-count span:after{border-color:#ffca5e}
+@media(max-width:720px){
+ .rv-ctrl{top:8px;right:8px;gap:5px}.rv-ctrl button{padding:5px 8px;font-size:11px}
+ .rv-head{margin-top:48px}.rv-head small{font-size:8px;letter-spacing:.1em}
+ .rv-head h2{font-size:clamp(21px,4.2vw,36px)}.rv-head p{font-size:12px}
+ .rv-stage{gap:6px;width:99vw;padding-bottom:2.5vh}
+ .pod.p1{--h:clamp(105px,28vh,270px)}.pod.p2{--h:clamp(82px,20vh,210px)}.pod.p3{--h:clamp(66px,15vh,165px)}
+ .pcard{min-height:clamp(118px,23vh,178px);padding:7px 4px;border-radius:8px}
+ .pcard .crown{position:static;font-size:15px;line-height:1}
+ .pcard .medal{font-size:10px}.pcard .tn,.pod.p1 .tn{font-size:clamp(13px,3vw,20px)}
+ .pcard .mb{font-size:10px}.pod-stats{gap:3px}.pod-stats >span{font-size:9px}
+ .pcard .sc{font-size:clamp(14px,3vw,21px)}.pcard .tm{font-size:9px}
+ .pblock b{font-size:clamp(38px,9vh,70px)}.pod-rank-label{font-size:8px;letter-spacing:0}
+}
+@media(max-height:530px) and (min-width:721px){
+ .rv-head{margin-top:8px}.rv-head small{font-size:10px;padding:3px 14px}.rv-head h2{font-size:28px}.rv-head p{font-size:16px}
+ .pcard{min-height:94px;padding:6px}.pcard .mb{display:none}.pod.p1{--h:30vh}.pod.p2{--h:22vh}.pod.p3{--h:15vh}
+ .pcard .tn,.pod.p1 .tn{font-size:18px}.pblock b{font-size:52px}
+}
+@media(prefers-reduced-motion:reduce){.pod.up .pod-halo,.pod.p1.up .pod-rays,.rv-ambient{animation:none}}
+
+/* ===== BLACK METAL 3D AWARDS STAGE · based on supplied podium reference ===== */
+#reveal{
+ background:radial-gradient(ellipse at 50% 86%,rgba(125,98,58,.19),transparent 52%),
+ radial-gradient(ellipse at 50% 30%,rgba(255,217,133,.07),transparent 58%),
+ linear-gradient(180deg,#090b0e 0%,#16191b 66%,#08090a 100%)}
+#reveal:before{opacity:.28;filter:saturate(.18)}
+#reveal:after{opacity:.15;mask-image:linear-gradient(to bottom,transparent,#000)}
+.rv-floor{bottom:-22vh;height:56vh;opacity:.5;border-color:rgba(255,235,185,.12);
+ background:repeating-linear-gradient(90deg,rgba(214,204,180,.1) 0 1px,transparent 1px 8%),
+ repeating-linear-gradient(0deg,rgba(214,204,180,.11) 0 1px,transparent 1px 16%)}
+.rv-ambient.left{background:linear-gradient(0deg,rgba(228,222,209,.17),transparent 70%);opacity:.5}
+.rv-ambient.right{background:linear-gradient(0deg,rgba(255,204,145,.17),transparent 70%);opacity:.5}
+.rv-head small{color:#ffe1a3;background:rgba(41,37,31,.83);border-color:rgba(242,197,118,.36)}
+.rv-head h2{background:linear-gradient(180deg,#fffdf4,#f7dc99 47%,#9f7b38 100%);-webkit-background-clip:text;background-clip:text;
+ text-shadow:0 12px 35px rgba(250,193,89,.08)}
+.rv-head p{color:#ebd7b2}
+.rv-subline{background:linear-gradient(90deg,transparent,#ffe09b,transparent);box-shadow:0 0 20px rgba(255,196,97,.45)}
+.rv-hero-word{color:rgba(255,210,131,.028)}
+.rv-ctrl button{color:#ffedc8;border-color:rgba(255,216,154,.5);background:rgba(14,12,10,.8)}
+.rv-ctrl button:hover{background:rgba(150,108,42,.4)}
+.rv-stage{width:min(1360px,97vw);gap:clamp(8px,1.5vw,24px);padding-bottom:clamp(14px,2.8vh,35px);overflow:visible;
+ perspective:1100px}
+.pod{--fig-h:clamp(112px,19vh,215px);--c:255,199,102;max-width:450px;justify-content:flex-end}
+.pod.p1{--c:249,199,88;--h:clamp(65px,11vh,140px);--fig-h:clamp(140px,28vh,295px);flex:1.1}
+.pod.p2{--c:201,217,229;--h:clamp(48px,8vh,102px);--fig-h:clamp(112px,22vh,235px)}
+.pod.p3{--c:233,157,117;--h:clamp(48px,8vh,102px);--fig-h:clamp(112px,22vh,235px)}
+.pod-arch{display:none;position:absolute;z-index:-1;pointer-events:none;
+ bottom:calc(var(--h) + 11px);left:14%;width:72%;height:clamp(175px,42vh,425px);
+ border-radius:50% 50% 0 0 / 32% 32% 0 0;border:2px solid rgba(255,216,140,.18);border-bottom:0;
+ background:repeating-linear-gradient(90deg,#17191a 0 5px,#363534 5px 7px,#0f1112 7px 14px);
+ box-shadow:inset 0 0 50px rgba(0,0,0,.88),0 0 90px rgba(237,180,78,.09)}
+.pod.p1 .pod-arch{display:block}
+.pod-figure{position:relative;display:flex;flex-shrink:0;width:100%;height:var(--fig-h);align-items:center;justify-content:center;
+ margin-bottom:-4px;isolation:isolate;pointer-events:none}
+.pod-figure:after{content:"";position:absolute;z-index:-1;bottom:2%;left:14%;right:14%;height:21%;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(var(--c),.16),transparent 71%);filter:blur(9px);opacity:0}
+.pod.up .pod-figure:after{opacity:1}
+.laurel{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:rgb(var(--c));
+ filter:drop-shadow(0 3px 1px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(var(--c),.2));
+ opacity:.08;transform:scale(.82);transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.18,1.24,.3,1)}
+.laurel .leaf{stroke:rgba(255,255,255,.36);stroke-width:.7}
+.laurel .stem{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.pod.up .laurel{opacity:1;transform:scale(1)}
+.pod.p1.up .laurel{filter:drop-shadow(0 0 15px rgba(255,212,92,.4))}
+.pod-number{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+ font-family:'Orbitron',sans-serif;font-size:clamp(75px,15vh,165px);font-weight:900;letter-spacing:-.12em;line-height:1.1;
+ color:rgba(255,255,255,.11);text-shadow:0 4px 2px rgba(0,0,0,.4);transition:filter .55s,transform .85s}
+.pod.p1 .pod-number{font-size:clamp(95px,20vh,220px)}
+.pod.up .pod-number{background:linear-gradient(160deg,#fff 2%,rgb(var(--c)) 31%,#fff9de 42%,rgb(var(--c)) 59%,#5a3825 97%);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 4px 1px rgba(0,0,0,.85)) drop-shadow(0 0 17px rgba(var(--c),.47));
+ animation:metalRise 1.1s cubic-bezier(.18,1.24,.3,1) both}
+@keyframes metalRise{from{transform:translate(-50%,-35%) scale(.52) rotateY(-32deg);opacity:.05}
+ to{transform:translate(-50%,-50%) scale(1) rotateY(0);opacity:1}}
+.pod-crown{position:absolute;z-index:3;top:-6%;left:50%;transform:translateX(-50%);font-size:clamp(20px,4vh,48px);
+ opacity:0;color:#f7ce65;text-shadow:0 0 22px rgba(255,219,108,.8)}
+.pod.p1.up .pod-crown{opacity:1;animation:crownFloat 2.8s ease-in-out infinite}
+@keyframes crownFloat{50%{transform:translate(-50%,-6px) scale(1.1)}}
+.pod-sparkle{position:absolute;z-index:4;pointer-events:none;width:4px;height:4px;background:#fff7cc;border-radius:50%;opacity:0;
+ box-shadow:0 0 0 2px rgba(var(--c),.2),0 0 13px 6px rgba(var(--c),.6)}
+.pod-sparkle:after{content:"";position:absolute;width:1px;height:26px;left:1.5px;top:-11px;background:linear-gradient(transparent,#fff,transparent)}
+.pod-sparkle.s1{left:28%;top:31%}.pod-sparkle.s2{left:70%;top:51%;animation-delay:.9s}
+.pod.up .pod-sparkle{animation:diamondTwinkle 2.5s ease-in-out infinite}
+@keyframes diamondTwinkle{0%,100%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.2)}64%{opacity:0}}
+.pod-top{width:104%;height:clamp(22px,3.5vh,40px);border-radius:50% / 70%;transform:translateY(46%);flex-shrink:0;
+ border:3px solid rgba(153,151,146,.48);
+ background:radial-gradient(ellipse at 48% 31%,#656361 0%,#36383a 32%,#0b0d0e 75%);
+ box-shadow:inset 0 4px 9px rgba(255,255,255,.23),0 8px 8px rgba(0,0,0,.88);z-index:5}
+.pod.up .pod-top{border:3px solid rgb(var(--c));background:radial-gradient(ellipse at 45% 29%,#777269,#3c3b39 36%,#0b0e10 75%);
+ box-shadow:inset 0 5px 9px rgba(255,255,255,.25),0 5px 0 rgb(var(--c)),0 13px 12px rgba(0,0,0,.7),0 0 25px rgba(var(--c),.32)}
+.pblock{height:var(--h);width:100%;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:12px 6px 2px;
+ position:relative;overflow:hidden;border-radius:0 0 24px 24px;border:2px solid #252729;border-bottom:5px solid #717171;
+ background:linear-gradient(90deg,#050607 0%,#282a2b 10%,#090b0c 28%,#434547 50%,#101214 72%,#454647 92%,#080a0b 100%);
+ box-shadow:inset 0 0 15px rgba(255,255,255,.08),0 22px 20px rgba(0,0,0,.7)}
+.pblock:before{content:"";inset:4px 0 0;background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(255,255,255,.055) 12px 13px,transparent 13px 28px);
+ opacity:.5}
+.pblock:after{content:"";position:absolute;bottom:6px;left:0;right:0;height:5px;
+ background:linear-gradient(90deg,#262323,rgb(var(--c)),#fff4d1,rgb(var(--c)),#262323);opacity:.3;
+ box-shadow:0 0 11px rgba(var(--c),.25)}
+.pod.up .pblock{border-color:#4a4440;border-bottom:5px solid rgb(var(--c));color:rgb(var(--c));
+ background:linear-gradient(90deg,#040405 0%,#383a3a 9%,#0d0e0f 31%,#444647 51%,#080a0b 75%,#363837 90%,#060707 100%);
+ box-shadow:inset 0 0 14px rgba(var(--c),.13),0 16px 26px rgba(0,0,0,.8),0 0 19px rgba(var(--c),.2)}
+.pod.p1.up .pblock{box-shadow:inset 0 0 14px rgba(var(--c),.14),0 20px 28px rgba(0,0,0,.8),0 0 24px rgba(var(--c),.27)}
+.pod.up .pblock:after{opacity:1}
+.pod-rank-label{position:relative;z-index:2;font-size:clamp(9px,1.5vh,16px);letter-spacing:.25em;color:#898989;
+ text-shadow:0 1px 4px #000}
+.pod.up .pod-rank-label{color:#f5e6c6}
+.pcard{width:92%;min-height:clamp(86px,13vh,140px);margin-bottom:clamp(7px,1vh,12px);padding:clamp(7px,.95vw,14px);
+ background:linear-gradient(145deg,rgba(36,36,37,.98),rgba(8,9,11,.98));border:1px solid rgba(var(--c),.45);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 9px 28px rgba(0,0,0,.6),0 0 18px rgba(var(--c),.14)}
+.pcard:before{height:2px}.pcard .crown{display:none}
+.pcard .medal{font-family:'Kanit',sans-serif;letter-spacing:.08em;font-size:clamp(10px,1.5vh,16px)}
+.pcard .tn,.pod.p1 .tn{font-size:clamp(16px,2.7vh,32px);line-height:1.05}
+.pcard .mb{font-size:clamp(10px,1.45vh,17px);color:#c4c7ca}
+.pcard .sc{font-size:clamp(16px,2.7vh,28px)}
+.pcard .tm{font-size:clamp(10px,1.6vh,17px)}
+.pod-halo{display:none}.pod-rays{opacity:.08;filter:saturate(.3)}
+.beam{background:linear-gradient(to top,rgba(var(--c),.16),transparent 80%)}
+.pod.tease .pblock{animation:metalTease .7s ease-in-out infinite}
+.pod.tease .pod-top{animation:metalTease .7s ease-in-out infinite}
+@keyframes metalTease{50%{box-shadow:0 0 27px rgba(var(--c),.55),inset 0 0 17px rgba(var(--c),.19)}}
+.rv-stage.focus .pod:not(.p1){opacity:.54;filter:brightness(.7)}
+.mrow{--c:249,199,88;border-left-color:rgba(var(--c),.9);
+ background:linear-gradient(90deg,rgba(119,89,38,.35),rgba(24,24,26,.93));}
+.mrow.lock .mr{color:#ffe3ad;text-shadow:0 0 16px #dfb663}
+.mrow-pending{--c:85,87,90;border-left-style:dashed}
+.mrow-pending.in:not(.out){opacity:.44}
+.mrow-pending.out{opacity:0}
+.mrow-pending .mn{color:#b4b5ba;font-style:italic}
+.mrow-pending .ms{color:#a6a8ad}
+@media(max-width:720px){
+ .rv-stage{gap:5px}
+ .pod.p1{--h:clamp(49px,10vh,100px);--fig-h:clamp(92px,21vh,190px)}
+ .pod.p2,.pod.p3{--h:clamp(44px,8vh,85px);--fig-h:clamp(80px,17vh,160px)}
+ .pod.p1 .pod-number{font-size:clamp(65px,18vh,145px)}
+ .pod-number{font-size:clamp(56px,14vh,115px)}
+ .pod-arch{height:clamp(125px,29vh,270px)}
+ .pcard{min-height:clamp(91px,20vh,145px);padding:5px 3px}
+ .pcard .medal{font-size:9px}.pcard .tn,.pod.p1 .tn{font-size:clamp(12px,2.7vw,17px)}
+ .pcard .mb{font-size:9px}.pcard .sc{font-size:clamp(12px,2.8vw,19px)}
+ .pod-crown{font-size:clamp(16px,3vh,29px)}
+ .pod-rank-label{font-size:7px}.pblock{border-radius:0 0 12px 12px}
+}
+@media(max-height:530px) and (min-width:721px){
+ .pod.p1{--h:10vh;--fig-h:25vh}.pod.p2,.pod.p3{--h:8vh;--fig-h:19vh}
+ .pcard{min-height:76px}.pod-arch{height:35vh}
+ .pod-number{font-size:15vh}.pod.p1 .pod-number{font-size:20vh}
+}
+@media(prefers-reduced-motion:reduce){.pod.up .laurel,.pod.up .pod-number,.pod.up .pod-sparkle{animation:none}}
+
+/* ===== ROYAL VIOLET · purple stage theme ===== */
+#reveal{
+ background:
+  radial-gradient(ellipse at 50% 78%,rgba(133,56,236,.43),transparent 54%),
+  radial-gradient(ellipse at 17% 29%,rgba(94,31,181,.22),transparent 44%),
+  radial-gradient(ellipse at 83% 23%,rgba(216,76,246,.16),transparent 43%),
+  linear-gradient(180deg,#090315 0%,#160a31 53%,#070310 100%)}
+#reveal:before{opacity:.48;filter:none;
+ background:conic-gradient(from 20deg at 50% 65%,transparent 0 10%,rgba(184,116,255,.16) 12%,transparent 17% 35%,
+ rgba(215,120,255,.11) 38%,transparent 43% 61%,rgba(112,61,255,.19) 65%,transparent 70% 86%,
+ rgba(185,107,255,.13) 89%,transparent 93%)}
+#reveal:after{opacity:.26}
+.rv-floor{border-color:rgba(187,131,255,.28);
+ background:repeating-linear-gradient(90deg,rgba(163,93,255,.16) 0 1px,transparent 1px 8%),
+ repeating-linear-gradient(0deg,rgba(164,91,255,.14) 0 1px,transparent 1px 16%)}
+.rv-ambient.left{opacity:.8;background:linear-gradient(0deg,rgba(118,45,230,.37),transparent 73%)}
+.rv-ambient.right{opacity:.8;background:linear-gradient(0deg,rgba(203,74,244,.3),transparent 73%)}
+.rv-hero-word{color:rgba(198,151,255,.05)}
+.rv-head small{color:#e9d6ff;background:rgba(55,22,97,.55);border-color:rgba(181,106,255,.63);
+ box-shadow:0 0 21px rgba(171,81,255,.16)}
+.rv-head h2{background:linear-gradient(180deg,#fff 5%,#f2d9ff 43%,#ae75ff 96%);-webkit-background-clip:text;background-clip:text;
+ text-shadow:0 15px 40px rgba(178,84,255,.18)}
+.rv-head p{color:#e2caff}
+.rv-subline{background:linear-gradient(90deg,transparent,#955aff,#e7a2ff,#955aff,transparent);
+ box-shadow:0 0 22px rgba(178,91,255,.8)}
+.rv-ctrl button{color:#eddbff;border-color:rgba(180,108,255,.65);background:rgba(27,12,50,.82)}
+.rv-ctrl button:hover{background:rgba(119,48,184,.55)}
+.rv-ctrl button:focus-visible{outline-color:#e8bdff}
+.rv-count{color:#f9e8ff;text-shadow:0 0 65px #9b54ff,0 0 12px #fff}
+.rv-count span:after{border-color:#bf7bff;box-shadow:0 0 26px rgba(186,113,255,.7)}
+.pod.p1 .pod-arch{border-color:rgba(192,126,255,.55);
+ background:repeating-linear-gradient(90deg,#110d20 0 5px,#38294f 5px 7px,#0d091b 7px 14px);
+ box-shadow:inset 0 0 55px rgba(0,0,0,.9),0 0 80px rgba(170,78,255,.25)}
+.pod-figure:before{content:"";position:absolute;z-index:-1;left:4%;right:4%;top:10%;bottom:4%;
+ background:radial-gradient(ellipse,rgba(165,79,255,.25),transparent 65%);filter:blur(16px);opacity:0}
+.pod.up .pod-figure:before{opacity:1}
+.pod.p1.up .laurel{filter:drop-shadow(0 0 14px rgba(255,210,108,.4)) drop-shadow(0 0 27px rgba(155,67,255,.35))}
+.pod.up .pod-number{filter:drop-shadow(0 4px 1px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(var(--c),.35))
+ drop-shadow(0 0 18px rgba(178,86,255,.32))}
+.pod.up .pod-top{box-shadow:inset 0 5px 9px rgba(255,255,255,.22),0 5px 0 rgb(var(--c)),
+ 0 12px 14px rgba(0,0,0,.7),0 0 32px rgba(151,66,255,.4)}
+.pblock{background:linear-gradient(90deg,#050408 0%,#33273f 10%,#0a0712 28%,#43364e 51%,#0b0715 73%,#41374a 92%,#050408 100%)}
+.pod.up .pblock{background:linear-gradient(90deg,#050408 0%,#3b2b4b 9%,#0b0714 31%,#4c3959 51%,#080610 74%,#392b49 91%,#060408 100%);
+ box-shadow:inset 0 0 17px rgba(174,88,255,.17),0 16px 26px rgba(0,0,0,.8),0 0 29px rgba(149,60,255,.24)}
+.pod.p1.up .pblock{box-shadow:inset 0 0 20px rgba(172,83,255,.23),0 20px 28px rgba(0,0,0,.8),0 0 40px rgba(163,76,255,.28)}
+.pblock:before{background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(211,165,255,.055) 12px 13px,transparent 13px 28px)}
+.pcard{background:linear-gradient(145deg,rgba(44,26,68,.98),rgba(10,6,24,.98));
+ box-shadow:inset 0 1px rgba(255,255,255,.13),0 9px 28px rgba(0,0,0,.65),
+ 0 0 20px rgba(160,65,255,.22)}
+.pcard .mb{color:#d3c2e1}.pcard .tm{color:#f0e2ff}
+.beam{background:linear-gradient(to top,rgba(163,73,255,.33),transparent 85%)}
+.pod.up .beam{opacity:.65}.pod.p1.up .beam{animation:beamPulse 2.3s ease-in-out infinite}
+.mrow{--c:174,106,255;border-left-color:rgba(var(--c),.93);
+ background:linear-gradient(90deg,rgba(115,52,195,.4),rgba(19,10,39,.94))}
+.mrow .mr{color:#d9b6ff}.mrow.lock .mr{color:#f4dfff;text-shadow:0 0 18px #ac64ff}
+.mrow .ms{color:#f9ebff}.mrow .ms small{color:#cbb6de}
+.mrow-pending{--c:88,73,115}
+.mrow-pending .mn{color:#b5a5c6}.mrow-pending .ms{color:#b0a0c2}
+.rv-list{filter:drop-shadow(0 0 32px rgba(146,65,255,.13))}
+
+/* ให้ปุ่ม RANK สอดคล้องกับเวทีม่วง โดยไม่เปลี่ยนสีไฮไลต์คะแนนดีที่สุด */
+.rank-btn{background:linear-gradient(135deg,#f0d8ff,#a76bff);color:#2b0c48}
+.rank-btn.on{background:linear-gradient(135deg,#c59bff,#7a35dc);color:#fff}
+
+/* ===== TOP 3 INTERACTIVE CEREMONY ===== */
+.pod:not(.up) .pod-number{opacity:0}
+.pod-figure{pointer-events:none}
+.pod-pick{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);
+ width:clamp(87px,13vw,174px);aspect-ratio:1;border-radius:50%;cursor:default;pointer-events:auto;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+ background:radial-gradient(circle at 35% 25%,rgba(144,91,199,.25),rgba(11,6,29,.94) 62%);
+ border:2px solid rgba(192,145,255,.27);color:rgba(235,215,255,.46);
+ box-shadow:inset 0 0 28px rgba(157,86,255,.18),0 0 15px rgba(0,0,0,.6);
+ font-family:'Orbitron','Kanit',sans-serif;transition:opacity .45s,transform .4s,border-color .3s,box-shadow .3s}
+.pod-pick .pick-n{font-size:clamp(34px,7vh,91px);font-weight:900;line-height:1}
+.pod-pick .pick-label{font-family:'Kanit',sans-serif;letter-spacing:.08em;font-size:clamp(9px,1.35vh,15px);font-weight:600}
+.pod-pick:disabled{cursor:default}
+.pod-pick.ready{cursor:pointer;border-color:rgb(var(--c));color:#fff;transform:translate(-50%,-50%) scale(1);
+ background:radial-gradient(circle at 36% 24%,rgba(var(--c),.27),rgba(19,8,38,.96) 64%);
+ box-shadow:0 0 28px rgba(var(--c),.55),0 0 64px rgba(151,64,255,.35),inset 0 0 27px rgba(var(--c),.26);
+ animation:pickPulse 1.45s ease-in-out infinite}
+.pod-pick.ready:hover{transform:translate(-50%,-50%) scale(1.12);filter:brightness(1.23)}
+.pod-pick.ready:focus-visible{outline:3px solid white;outline-offset:7px}
+.pod.up .pod-pick{visibility:hidden;opacity:0;pointer-events:none}
+@keyframes pickPulse{50%{box-shadow:0 0 44px rgba(var(--c),.82),0 0 84px rgba(162,67,255,.46),inset 0 0 35px rgba(var(--c),.35)}}
+.rv-pick-hint{position:absolute;bottom:1.3vh;left:50%;transform:translateX(-50%);z-index:6;
+ color:#ead5ff;font-weight:600;font-size:clamp(11px,1.6vh,17px);letter-spacing:.04em;
+ padding:5px 20px;border-radius:100px;background:rgba(40,18,74,.72);border:1px solid rgba(176,99,255,.32);
+ opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.rv-pick-hint.on{opacity:1}
+
+/* Central winner spotlight: rise -> hold -> move to the physical podium */
+.rv-feature{--m:255,202,103;position:absolute;z-index:8;inset:0;display:grid;place-items:center;
+ visibility:hidden;opacity:0;pointer-events:none;transition:opacity .4s,visibility .4s;
+ background:radial-gradient(ellipse at center,rgba(45,19,76,.8) 0%,rgba(10,4,26,.8) 54%,rgba(6,2,16,.56) 85%)}
+.rv-feature.on{visibility:visible;opacity:1}
+.rv-feature.fade{opacity:0}
+.rv-feature.rank2{--m:201,217,229}.rv-feature.rank3{--m:233,157,117}
+.rv-feature-glow{position:absolute;inset:0;overflow:hidden}
+.rv-feature-glow:before{content:"";position:absolute;width:min(82vw,800px);aspect-ratio:1;top:50%;left:50%;
+ transform:translate(-50%,-50%);border:2px solid rgba(var(--m),.32);border-radius:50%;
+ box-shadow:0 0 100px rgba(161,75,255,.42),inset 0 0 100px rgba(161,75,255,.22);
+ animation:featureHalo 2.6s ease-in-out infinite}
+.rv-feature-glow:after{content:"";position:absolute;inset:-30%;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(var(--m),.09) 0 6deg,transparent 8deg 23deg);
+ animation:rvspin 19s linear infinite;mask-image:radial-gradient(circle at center,transparent 9%,#000 33%,transparent 57%)}
+@keyframes featureHalo{50%{transform:translate(-50%,-50%) scale(1.14);opacity:.45}}
+.rv-feature-card{position:relative;z-index:2;width:min(850px,88vw);min-height:clamp(220px,35vh,365px);
+ display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.7fr);align-items:center;gap:clamp(18px,3vw,40px);
+ padding:clamp(24px,3.5vw,56px);transform-origin:top left;
+ color:#fff;border-radius:clamp(18px,2.2vw,30px);
+ background:linear-gradient(122deg,rgba(68,33,100,.97),rgba(20,9,44,.98) 50%,rgba(8,5,26,.99));
+ border:2px solid rgba(var(--m),.87);box-shadow:0 0 0 7px rgba(168,94,255,.17),0 0 120px rgba(170,82,255,.48),
+ 0 40px 90px rgba(0,0,0,.7),inset 0 1px 35px rgba(var(--m),.1);
+ animation:featureEnter .95s cubic-bezier(.15,1.35,.3,1) both}
+.rv-feature-card:before{content:"";position:absolute;inset:12px;border-radius:16px;border:1px solid rgba(var(--m),.23);pointer-events:none}
+.rv-feature-card:after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:4px;
+ background:linear-gradient(90deg,transparent,rgb(var(--m)),transparent);box-shadow:0 0 30px rgb(var(--m))}
+@keyframes featureEnter{from{opacity:0;transform:translateY(90px) scale(.65) rotateX(12deg);filter:blur(18px)}
+ to{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0)}}
+.rv-feature-medal{text-align:center;min-width:0}
+.rv-feature-medal .number{display:block;line-height:.98;letter-spacing:-.13em;
+ font:900 clamp(94px,15vw,210px)/1 'Orbitron',sans-serif;
+ background:linear-gradient(150deg,#fff 4%,rgb(var(--m)) 33%,#fff9e7 47%,rgb(var(--m)) 67%,#6f4770);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 6px 2px rgba(0,0,0,.62)) drop-shadow(0 0 19px rgba(var(--m),.35))}
+.rv-feature-medal .word{display:block;font:800 clamp(12px,2vw,23px) 'Orbitron','Kanit',sans-serif;letter-spacing:.18em;color:rgb(var(--m))}
+.rv-feature-info{min-width:0}
+.rv-feature-info .tag{display:inline-block;border:1px solid rgba(var(--m),.6);border-radius:99px;
+ padding:5px 17px;color:rgb(var(--m));background:rgba(var(--m),.09);
+ font-size:clamp(12px,1.65vw,19px);font-weight:700;letter-spacing:.13em}
+.rv-feature-info .winner-name{font-size:clamp(29px,5.4vw,72px);line-height:1.05;font-weight:900;
+ text-shadow:0 0 29px rgba(var(--m),.3);margin:clamp(10px,2vh,25px) 0;
+ overflow-wrap:anywhere;word-break:break-word}
+.rv-feature-info .winner-member{font-size:clamp(15px,2vw,25px);color:#d9c8ed;line-height:1.25;max-height:3em;overflow:hidden}
+.rv-feature-stats{margin-top:clamp(12px,2vh,25px);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px}
+.rv-feature-stats span{font-size:clamp(12px,1.5vw,18px);color:#ccb7e9}
+.rv-feature-stats strong{font-family:'Orbitron','Kanit',sans-serif;color:rgb(var(--m));font-size:clamp(18px,3vw,35px)}
+.rv-feature-stats .time{font-size:clamp(14px,2vw,23px);color:#f2eaff}
+.rv-feature-flying .rv-feature-glow{opacity:0;transition:opacity .35s}
+@media(max-width:720px){
+ .pod-pick{width:clamp(53px,13vw,90px)}.pod-pick .pick-n{font-size:clamp(27px,6vw,48px)}
+ .pod-pick .pick-label{font-size:8px;letter-spacing:0}
+ .rv-feature-card{grid-template-columns:1fr;gap:8px;text-align:center;width:88vw;padding:24px 18px;min-height:0}
+ .rv-feature-medal .number{font-size:clamp(75px,19vw,130px)}
+ .rv-feature-medal .word{font-size:13px}
+ .rv-feature-info .winner-name{font-size:clamp(26px,7vw,42px);margin:10px 0}
+ .rv-feature-stats{justify-content:center;gap:5px 10px}
+ .rv-pick-hint{white-space:normal;min-width:70%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.pod-pick.ready,.rv-feature-glow:before,.rv-feature-glow:after,.rv-feature-card{animation:none}}
+
+/* ===== LARGE-SCREEN READABILITY · 3D podium labels ===== */
+/* ป้ายและตัวอักษรอยู่เหนือชั้นกระดาษโปรย จึงอ่านได้แม้ช่วงฉลองแชมป์ */
+.rv-stage{z-index:6}
+.pcard{width:98%;min-height:clamp(155px,23vh,252px);padding:clamp(12px,1.5vw,24px);
+ gap:clamp(4px,.65vh,9px);border-width:2px;
+ background:linear-gradient(145deg,rgba(50,28,78,.98),rgba(8,4,22,.99));
+ box-shadow:0 0 0 2px rgba(158,74,245,.13),0 12px 30px rgba(0,0,0,.76),
+ 0 0 27px rgba(173,86,255,.25),inset 0 1px rgba(255,255,255,.15)}
+.pcard .medal{font-size:clamp(15px,1.1vw,25px);font-weight:800;letter-spacing:.04em;line-height:1.15}
+.pcard .tn,.pod.p1 .tn{font-size:clamp(28px,2.35vw,50px);font-weight:900;line-height:1.08;
+ text-shadow:0 2px 3px rgba(0,0,0,.8),0 0 22px rgba(var(--c),.23)}
+.pcard .mb{font-size:clamp(17px,1.45vw,30px);font-weight:600;line-height:1.2;max-height:2.5em;
+ color:#f0e4ff;text-shadow:0 2px 5px rgba(0,0,0,.9)}
+.pod-stats{margin-top:clamp(5px,1vh,12px);column-gap:clamp(7px,.8vw,18px);row-gap:3px}
+.pod-stats >span{font-size:clamp(15px,1.1vw,23px);font-weight:600;color:#e0c9f8}
+.pcard .sc{font-size:clamp(27px,2.2vw,47px);line-height:1.1;font-weight:900;
+ text-shadow:0 0 19px rgba(var(--c),.3)}
+.pcard .tm{font-size:clamp(18px,1.5vw,30px);font-weight:800;line-height:1.1;color:#fff}
+
+/* TV/โปรเจกเตอร์แนวนอนเตี้ย: กันไม่ให้ป้ายที่ขยายไปเบียดฐานแท่น */
+@media(min-width:721px) and (min-height:560px) and (max-height:850px){
+ .pod.p1{--fig-h:clamp(152px,24vh,215px);--h:clamp(58px,9vh,93px)}
+ .pod.p2,.pod.p3{--fig-h:clamp(120px,18.5vh,175px);--h:clamp(47px,7.5vh,78px)}
+ .pcard{min-height:clamp(160px,23vh,205px)}
+}
+@media(min-width:721px) and (max-height:559px){
+ .pod.p1{--fig-h:21vh;--h:8vh}
+ .pod.p2,.pod.p3{--fig-h:18vh;--h:7vh}
+ .pcard{min-height:clamp(105px,28vh,146px);padding:clamp(6px,1.5vh,12px) 9px;gap:2px}
+ .pcard .medal{font-size:clamp(13px,3.7vh,20px)}
+ .pcard .tn,.pod.p1 .tn{font-size:clamp(25px,7.5vh,38px);line-height:1.03}
+ .pcard .mb{display:block;font-size:clamp(15px,4.5vh,21px);max-height:1.2em;line-height:1.1}
+ .pod-stats{margin-top:4px;gap:5px 9px}
+ .pod-stats >span{font-size:clamp(14px,3.5vh,18px)}
+ .pcard .sc{font-size:clamp(25px,7.2vh,39px)}
+ .pcard .tm{font-size:clamp(17px,4.8vh,24px)}
+}
+@media(max-width:720px){
+ .pcard{width:99%;min-height:clamp(108px,23vh,160px);padding:6px 4px;gap:2px}
+ .pcard .medal{font-size:clamp(10px,2vw,13px);letter-spacing:0}
+ .pcard .tn,.pod.p1 .tn{font-size:clamp(14px,3.4vw,21px)}
+ .pcard .mb{font-size:clamp(10px,2.5vw,13px);max-height:2.3em}
+ .pod-stats{gap:2px 5px;margin-top:2px}
+ .pod-stats >span{font-size:clamp(10px,2.2vw,12px)}
+ .pcard .sc{font-size:clamp(15px,3.6vw,22px)}
+ .pcard .tm{font-size:clamp(11px,2.6vw,14px)}
+}
+
+/* WEDO: ตารางอันดับเดิมยังแสดงสดตลอด; ปุ่มใช้เปิดพิธีประกาศอันดับแยกจาก iDekTep */
+.wedo .rank-btn{background:linear-gradient(135deg,#fff0a1,#ffc400);color:#362900;
+ box-shadow:0 0 13px rgba(255,196,0,.16)}
+.wedo .rank-btn:hover:not(:disabled){filter:brightness(1.12)}
+.wedo .rank-btn:disabled{filter:saturate(.55);box-shadow:none}
+#reveal.wedo-reveal .rv-head h2{background:linear-gradient(180deg,#fffef4 0%,#ffe68d 55%,#ffbd3a 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#reveal.wedo-reveal .rv-subline{background:linear-gradient(90deg,transparent,#ffbd3a,#fff2a1,#ffbd3a,transparent);
+ box-shadow:0 0 20px rgba(255,196,0,.5)}
+#reveal.wedo-reveal .rv-feature-stats.only-score strong{font-size:clamp(27px,4vw,48px)}
+#reveal.wedo-reveal .pod-stats.only-score .sc{font-size:clamp(32px,2.6vw,55px)}
+@media(max-width:700px){
+ .wedo .board-title{gap:8px}
+ .wedo .board-title span{padding:4px 8px}
+ .wedo .rank-btn{margin-left:2px;padding:6px 10px}
+}
+
+</style>
+<style>
+/* GO ROBOT LIVE • shared spectator navigation, responsive refinements */
+.live-site-nav{position:relative;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px clamp(14px,3vw,32px);background:#080e20;border-bottom:1px solid rgba(80,174,255,.2);font-family:Kanit,Tahoma,sans-serif;color:#e9f5ff}
+.live-site-nav .site-brand{font-size:14px;font-weight:800;letter-spacing:.07em;white-space:nowrap}
+.live-site-nav .site-menu{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.live-site-nav a{font-size:13px;font-weight:600;color:#c8dcff;text-decoration:none;padding:6px 13px;border-radius:10px;white-space:nowrap;border:1px solid rgba(126,164,210,.19)}
+.live-site-nav a.active{background:linear-gradient(110deg,rgba(45,179,255,.24),rgba(153,95,255,.24));border-color:rgba(67,187,255,.58);color:#fff}
+.live-site-nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.live-site-nav .site-readonly{font-size:11px;font-weight:700;color:#9ed7ff;white-space:nowrap}
+body[data-live-role="viewer"] #rankBtn,body[data-live-role="viewer"] #wedoRankBtn,body[data-live-role="viewer"] .rv-ctrl{display:none!important}
+body[data-live-role="viewer"] .pod-pick{pointer-events:none!important;cursor:default!important}
+body[data-live-role="viewer"] .pod-pick .pick-label{font-size:0!important}
+body[data-live-role="viewer"] .pod-pick .pick-label:after{content:'รอประกาศ';font:700 12px Kanit,Tahoma,sans-serif}
+body[data-live-role="viewer"] .pod-pick.ready{animation:none!important}
+.live-state-indicator{position:fixed;right:14px;bottom:13px;z-index:50;border:1px solid rgba(85,205,255,.3);border-radius:99px;background:rgba(8,20,45,.91);box-shadow:0 8px 25px rgba(0,0,0,.35);padding:7px 13px;color:#c8eaff;font:600 12px Kanit,Tahoma,sans-serif;max-width:min(330px,90vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-live-role="viewer"] .live-state-indicator{pointer-events:none}
+/* prevent iPhone font autosizing and horizontal overflow */
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}body{max-width:100vw} .boards,.board,.team,.board-title{min-width:0}
+.team-name,.member{overflow-wrap:anywhere}
+@media(max-width:720px){
+ .live-site-nav{padding:8px 10px;gap:6px;flex-wrap:wrap}
+ .live-site-nav .site-brand{font-size:12px}
+ .live-site-nav .site-menu{width:100%;order:3}
+ .live-site-nav a{font-size:12px;padding:5px 10px}
+ .live-site-nav .site-readonly{margin-left:auto;font-size:10px}
+ .live-state-indicator{bottom:7px;right:7px;font-size:11px}
+ .rv-feature-info .winner-name{overflow-wrap:anywhere}
+ .board-title{gap:5px}
+ .board-title h2{font-size:clamp(16px,5vw,23px)}
+ .board-title span{padding:4px 7px}
+ .head>div,.team>div{min-width:0}
+}
+
+/* ===== HOST RANK CONTROLS — visible numbers 3 → 2 → 1 ===== */
+.rank-numpad{position:absolute;z-index:30;right:clamp(12px,2.3vw,36px);top:clamp(110px,15vh,165px);
+ display:flex;flex-direction:column;gap:8px;align-items:center;padding:13px 15px 12px;
+ border:1px solid rgba(199,153,255,.55);border-radius:16px;
+ background:linear-gradient(140deg,rgba(27,17,57,.96),rgba(7,14,35,.94));
+ box-shadow:0 15px 50px #000a,0 0 25px rgba(158,94,250,.16);backdrop-filter:blur(12px)}
+.rank-numpad .keypad-label{font-size:11px;color:#e1cfff;font-weight:700;letter-spacing:.12em}
+.rank-numpad .keypad-prompt{font-size:12px;color:#b8c9eb;min-height:1.4em;text-align:center}
+.rank-numpad .keypad-buttons{display:flex;gap:8px}
+.rank-numpad .keypad-buttons button{font:900 24px Orbitron,Kanit,sans-serif;color:#d6cbea;
+ width:57px;height:55px;border-radius:12px;border:1px solid rgba(209,173,255,.35);
+ background:rgba(111,74,160,.14);opacity:.5;cursor:not-allowed;touch-action:manipulation}
+.rank-numpad .keypad-buttons button.available{color:#1b1038;opacity:1;cursor:pointer;
+ background:linear-gradient(135deg,#fff,#d1a8ff 55%,#a36cff);
+ border-color:#efd8ff;box-shadow:0 0 20px rgba(201,148,255,.5);animation:keypulse 1.1s ease-in-out infinite}
+.rank-numpad .keypad-buttons button.available:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes keypulse{50%{box-shadow:0 0 38px rgba(211,162,255,.85)}}
+.rank-btn{touch-action:manipulation;min-height:31px}
+@media(max-width:760px){
+ .rank-numpad{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);
+  flex-direction:row;padding:7px 9px;gap:9px;max-width:98vw;border-radius:13px}
+ .rank-numpad .keypad-label{font-size:9px;max-width:58px;line-height:1.15}
+ .rank-numpad .keypad-prompt{display:none}
+ .rank-numpad .keypad-buttons{gap:6px}
+ .rank-numpad .keypad-buttons button{width:50px;height:48px;font-size:21px}
+}
+/* ESSENTIAL private until announcement, gold rank transition on reveal */
+.wedo .team.score-locked{--rc:rgba(255,196,0,.26);border-left-color:rgba(255,196,0,.25)}
+.wedo .team.score-locked .rank-badge{background:rgba(148,165,195,.12);color:#8b9bbd}
+.wedo .team .score.masked-score{color:#a9bad4;font:700 clamp(17px,1.5vw,24px) Kanit,sans-serif;letter-spacing:.1em;text-shadow:none;white-space:nowrap}
+.wedo .team.rank-show-in{animation:essentialRankEntry .65s cubic-bezier(.18,.8,.22,1) both}
+@keyframes essentialRankEntry{from{opacity:.3;transform:translateY(22px) scale(.97);filter:brightness(1.7)}to{opacity:1;transform:none;filter:none}}
+body[data-live-role="viewer"] .rank-numpad{display:none!important}
+@media(prefers-reduced-motion:reduce){.rank-numpad .keypad-buttons button.available{animation:none}}
+</style>
+<script>window.liveCanControl=()=>document.body?.dataset.liveRole==='admin';</script>
+</head>
+
+<body data-live-role="admin" data-rank-master="true">
+
+<header class="topbar">
+ <div class="brand">
+  <!-- ใส่ค่า src Base64 ของโลโก้เดิมตรงนี้ -->
+  <img class="logo" src="" alt="GO Robot"
+       onerror="this.style.display='none'">
+  <div>
+   <h1>GO ROBOT CHALLENGE 2026</h1>
+   <p>ตารางคะแนนสด รุ่น ESSENTIAL และ iDekTep</p>
+  </div>
+ </div>
+
+ <div class="right">
+  <div class="live">
+   <span class="dot"></span>
+   <b class="live-tag">LIVE</b>
+   <span id="updateTime"></span>
+  </div>
+  <button class="fs" onclick="toggleFullscreen()" title="เต็มจอ">⛶</button>
+ </div>
+</header>
+
+<div class="stripe"></div>
+
+<div class="page">
+ <main class="boards">
+
+  <section class="board idek">
+   <div class="board-title">
+    <h2>iDekTep</h2>
+    <span>ตารางคะแนน</span>
+    <button class="rank-btn" id="rankBtn" onclick="toggleRank()">RANK</button>
+   </div>
+
+   <div class="head">
+    <div>อันดับ</div>
+    <div>ทีม</div>
+    <div>สมาชิก</div>
+    <div class="c">รอบ 1<small>คะแนน / เวลา</small></div>
+    <div class="c">รอบ 2<small>คะแนน / เวลา</small></div>
+   </div>
+
+   <div id="idektepData">
+    <div class="loading">กำลังโหลดข้อมูล iDEKTEP...</div>
+   </div>
+  </section>
+
+  <section class="board wedo">
+   <div class="board-title">
+    <h2>ESSENTIAL</h2>
+    <span>ตารางคะแนน</span>
+    <button class="rank-btn" id="wedoRankBtn" onclick="toggleWedoRank()"
+            title="เปิดพิธีประกาศอันดับ ESSENTIAL" disabled>RANK</button>
+   </div>
+
+   <div class="head">
+    <div>อันดับ</div>
+    <div>ทีม</div>
+    <div>สมาชิก</div>
+    <div class="r">คะแนน</div>
+   </div>
+
+   <div id="wedoData">
+    <div class="loading">กำลังโหลดข้อมูล ESSENTIAL...</div>
+   </div>
+  </section>
+
+ </main>
+</div>
+
+<div id="reveal">
+ <canvas id="fx"></canvas>
+ <div class="rv-flash" id="rvFlash"></div>
+ <div class="rv-floor" aria-hidden="true"></div>
+ <div class="rv-ambient left" aria-hidden="true"></div>
+ <div class="rv-ambient right" aria-hidden="true"></div>
+ <div class="rv-hero-word" aria-hidden="true">CHAMPIONS</div>
+ <div class="rv-ctrl">
+  <button onclick="rvSkip()">ข้าม ⏭</button>
+ </div>
+ <div class="rv-head">
+  <small>GO ROBOT CHALLENGE 2026</small>
+  <h2 id="rvTitle">iDekTep · TOP 3</h2>
+  <p id="rvSub"></p>
+  <div class="rv-subline"></div>
+ </div>
+ <div class="rv-scan"></div>
+ <i class="hc c1"></i><i class="hc c2"></i><i class="hc c3"></i><i class="hc c4"></i>
+ <div class="rv-count" id="rvCount"></div>
+ <div class="rv-list" id="rvList"></div>
+ <div class="rv-stage" id="rvStage"></div>
+ <div class="rv-pick-hint" id="rvPickHint"></div>
+ <!-- ปุ่มเลขของเครื่องหลัก: จะเปิดได้ทีละอันดับตามลำดับ 3 → 2 → 1 -->
+ <aside class="rank-numpad" id="rankNumpad" aria-label="ควบคุมการประกาศอันดับ">
+  <span class="keypad-label">🎛️ ควบคุม RANK</span>
+  <div class="keypad-buttons">
+   <button type="button" id="rankKey3" onclick="rvPickRank(3)" disabled title="เปิดอันดับที่ 3">3</button>
+   <button type="button" id="rankKey2" onclick="rvPickRank(2)" disabled title="เปิดอันดับที่ 2">2</button>
+   <button type="button" id="rankKey1" onclick="rvPickRank(1)" disabled title="เปิดอันดับที่ 1">1</button>
+  </div>
+  <span class="keypad-prompt" id="rankKeyPrompt" role="status">กำลังเตรียมพิธี...</span>
+ </aside>
+ <div class="rv-feature" id="rvFeature" aria-live="polite"></div>
+</div>
+
+<script>
+
+const IDEKTEP_API_URL =
+"https://script.google.com/macros/s/AKfycbwEKF6Pabk1pbEYdihWp1ouxwdCpoHjikhH4Q5F7AqFX4zharAWgB6_7JOME9H1KhDJIQ/exec";
+
+const WEDO_API_URL =
+"https://script.google.com/macros/s/AKfycbzLrGq-lSyBgOlyqXDPlSHn_m0iW4PAWVr-DaGfDKY9iIWPL2hbkNP2gYb4CkoU-ZFndw/exec";
+
+const num=v=>{
+ const n=parseFloat(String(v??'').replace(/,/g,''));
+ return Number.isFinite(n)?n:NaN;
+};
+
+const toSec=v=>{
+ const p=String(v??'').split(':').map(parseFloat);
+ return p.some(x=>!Number.isFinite(x))
+ ?Infinity
+ :p.reduce((a,x)=>a*60+x,0);
+};
+
+const cmp=(x,y)=>x===y?0:x-y;
+
+const isHeaderRow=t=>
+ !t||t==='TEAM'||t.includes('GO ROBOT')||t.includes('SCORE BOARD');
+
+function escapeHtml(value){
+ return String(value??'').replace(
+  /[&<>'"]/g,
+  ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch])
+ );
+}
+
+/* WEDO */
+
+let wedoRaw=[];
+let pendingWedoRaw=null;
+let wedoRankMode=false; // ESSENTIAL hides scores and rank until the Rank ceremony finishes.
+
+function cleanRows(raw){
+ if(!Array.isArray(raw))return [];
+
+ return raw.map(row=>({
+  team:row[1]?String(row[1]).trim():'',
+  member:row[2]?String(row[2]).trim():'',
+  score:row[4]!=null?String(row[4]).trim():''
+ })).filter(r=>!isHeaderRow(r.team));
+}
+
+function rankClass(rank){
+ return rank<=3?`top-${rank}`:'';
+}
+
+// แสดงเฉพาะเลขหลักแรกของคะแนน WEDO / ESSENTIAL ก่อนประกาศ RANK
+// ตัวอย่าง 200 -> 2xx, 75 -> 7x, 9 -> 9; ไม่มีคะแนน -> –
+function maskWedoScore(value){
+ const digits=String(value??'').replace(/[^0-9]/g,'');
+ return digits ? digits.charAt(0)+'x'.repeat(digits.length-1) : '–';
+}
+
+function rowHtml(r,rank,revealed=false){
+ return `
+  <div class="team ${revealed?rankClass(rank):'score-locked'}">
+   <div class="rank">
+    <span class="rank-badge">${revealed?rank:'–'}</span>
+   </div>
+   <div class="team-name">${escapeHtml(r.team)||'-'}</div>
+   <div class="member">${escapeHtml(r.member)||'-'}</div>
+   <div class="score${revealed?'':' masked-score'}" aria-label="${revealed?'คะแนนการแข่งขัน':'คะแนนยังไม่ประกาศ'}">${revealed?(escapeHtml(r.score)||'-'):maskWedoScore(r.score)}</div>
+  </div>`;
+}
+
+function sortedWedoRows(raw){
+ /* การเรียงในตารางและบนเวทีใช้ผลชุดเดียวกัน: คะแนนมากสุดมาก่อน */
+ return cleanRows(raw).sort((a,b)=>(num(b.score)||0)-(num(a.score)||0));
+}
+
+function renderWedo(raw){
+ if(raw){
+  if(revealing&&activeRevealType==='wedo'){
+   pendingWedoRaw=raw;
+   return;
+  }
+  wedoRaw=raw;
+ }
+ const board=document.getElementById('wedoData');
+ const scored=sortedWedoRows(wedoRaw);
+ const rows=wedoRankMode?scored:cleanRows(wedoRaw).sort((a,b)=>a.team.localeCompare(b.team,undefined,{numeric:true,sensitivity:'base'}));
+
+ board.innerHTML=rows.length
+ ?rows.map((r,i)=>rowHtml(r,i+1,wedoRankMode)).join('')
+ :'<div class="loading">ไม่พบข้อมูล</div>';
+
+ /* ESSENTIAL: เปิดคะแนนและลำดับจริงหลัง Rank เท่านั้น */
+ document.getElementById('wedoRankBtn').disabled=
+  revealing||!rows.some(r=>Number.isFinite(num(r.score)));
+}
+
+function setWedoRank(on,silent=false){
+ wedoRankMode=!!on;
+ const btn=document.getElementById('wedoRankBtn');
+ if(btn){
+  btn.classList.toggle('on',wedoRankMode);
+  btn.textContent=wedoRankMode?'ซ่อนอันดับ':'RANK';
+ }
+ renderWedo();
+ if(!silent&&!revealing)window.goLivePublish?.('visibility',{
+  type:'wedo',wedoVisible:wedoRankMode,rankedVisible:rankMode
+ });
+}
+
+/* iDEKTEP */
+
+/* rankMode = false : เรียงตามรหัสทีม IDT, รอบ 2 ถูกซ่อน (โชว์แค่ตัวหน้า), ไม่ไฮไลต์
+   rankMode = true  : เรียงตามคะแนนที่ดีที่สุด, โชว์รอบ 2 เต็ม, ไฮไลต์รอบที่ดีที่สุด */
+
+let rankMode=false;
+let idektepRaw=[];
+
+function cleanIdektep(raw){
+ if(!Array.isArray(raw))return [];
+
+ const s=v=>v!=null?String(v).trim():'';
+
+ return raw.map(row=>({
+  team:s(row[1]),
+  member:s(row[2]),
+  rounds:[
+   {score:s(row[4]),time:s(row[5])},
+   {score:s(row[6]),time:s(row[7])}
+  ]
+ })).filter(r=>!isHeaderRow(r.team));
+}
+
+/* คะแนนสูงสุด ถ้าเท่ากันเลือกเวลาน้อยสุด */
+
+function bestRound(rounds){
+ let best=-1;
+
+ rounds.forEach((r,i)=>{
+  const sc=num(r.score);
+
+  if(Number.isNaN(sc))return;
+
+  if(best<0){
+   best=i;
+   return;
+  }
+
+  const b=rounds[best];
+  const bs=num(b.score);
+
+  if(sc>bs||(sc===bs&&toSec(r.time)<toSec(b.time))){
+   best=i;
+  }
+ });
+
+ return best;
+}
+
+/* ซ่อนค่า: คะแนน 245 -> 2xx , เวลา 3.45.12 -> 3.xx.xx */
+
+function maskScore(v){
+ const s=String(v??'').trim();
+ return s?escapeHtml(s.charAt(0))+'x'.repeat(Math.max(s.length-1,1)):'-';
+}
+
+function maskTime(v){
+ const s=String(v??'').trim();
+ return s?escapeHtml(s.charAt(0))+'.xx.xx':'-';
+}
+
+function idekRowHtml(r,rank){
+
+ const cells=r.rounds.map((x,i)=>{
+  const hide=!rankMode&&i===1;
+  const isBest=rankMode&&i===r.best;
+  const sc=hide?maskScore(x.score):(escapeHtml(x.score)||'-');
+  const tm=hide?maskTime(x.time):(escapeHtml(x.time)||'-');
+
+  return `
+  <div class="rd${isBest?' best':''}">
+   <span class="rs">${sc}</span>
+   <span class="rt">${tm}</span>
+  </div>`;
+ }).join('');
+
+ return `
+ <div class="team ${rankMode?rankClass(rank):''}" data-team="${escapeHtml(r.team)}">
+  <div class="rank">
+   <span class="rank-badge">${rankMode?rank:'-'}</span>
+  </div>
+  <div class="team-name">${escapeHtml(r.team)||'-'}</div>
+  <div class="member">${escapeHtml(r.member)||'-'}</div>
+  ${cells}
+ </div>`;
+}
+
+function renderIdektep(raw){
+ if(raw){
+  if(revealing&&activeRevealType==='idek'){pendingRaw=raw;return;}
+  idektepRaw=raw;
+ }
+
+ const board=document.getElementById('idektepData');
+
+ const rows=cleanIdektep(idektepRaw).map(r=>{
+  const b=bestRound(r.rounds);
+
+  return {
+   ...r,
+   best:b,
+   bs:b>=0?num(r.rounds[b].score):-Infinity,
+   bt:b>=0?toSec(r.rounds[b].time):Infinity
+  };
+ });
+
+ if(rankMode){
+  rows.sort((a,b)=>cmp(b.bs,a.bs)||cmp(a.bt,b.bt));
+ }else{
+  rows.sort((a,b)=>a.team.localeCompare(b.team,undefined,{numeric:true,sensitivity:'base'}));
+ }
+
+ board.innerHTML=rows.length
+ ?rows.map((r,i)=>idekRowHtml(r,i+1)).join('')
+ :'<div class="loading">ไม่พบข้อมูล</div>';
+}
+
+/* API */
+
+async function fetchJson(url){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),10000);
+
+ try{
+  const res=await fetch(url,{
+   cache:'no-store',
+   signal:controller.signal
+  });
+
+  if(!res.ok)throw new Error(`HTTP ${res.status}`);
+
+  const data=await res.json();
+
+  if(!data.success){
+   throw new Error(data.error||'API error');
+  }
+
+  return data;
+ }finally{
+  clearTimeout(timeout);
+ }
+}
+
+let isLoading=false;
+let hasIdektepData=false;
+let hasWedoData=false;
+
+async function loadAll(){
+ if(isLoading)return;
+
+ isLoading=true;
+
+ try{
+  const results=await Promise.allSettled([
+   fetchJson(IDEKTEP_API_URL),
+   fetchJson(WEDO_API_URL)
+  ]);
+
+  if(results[0].status==='fulfilled'){
+   renderIdektep(results[0].value.standings);
+   hasIdektepData=true;
+  }else{
+   console.warn('iDEKTEP API ERROR:',results[0].reason);
+
+   if(!hasIdektepData){
+    document.getElementById('idektepData').innerHTML=
+    '<div class="loading">กำลังเชื่อมต่อ iDEKTEP...</div>';
+   }
+  }
+
+  if(results[1].status==='fulfilled'){
+   renderWedo(results[1].value.standings);
+   hasWedoData=true;
+  }else{
+   console.warn('WEDO API ERROR:',results[1].reason);
+
+   if(!hasWedoData){
+    document.getElementById('wedoData').innerHTML=
+    '<div class="loading">กำลังเชื่อมต่อ ESSENTIAL...</div>';
+   }
+  }
+
+  document.getElementById('updateTime').textContent=
+  'อัปเดต '+new Date().toLocaleTimeString('th-TH');
+
+ }catch(error){
+  console.error('LOAD ERROR:',error);
+ }finally{
+  isLoading=false;
+  setTimeout(loadAll,5000);
+ }
+}
+
+/* FULLSCREEN */
+
+function toggleFullscreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen().catch(err=>{
+   alert(`ไม่สามารถเข้าสู่โหมดเต็มจอได้: ${err.message}`);
+  });
+ }else if(document.exitFullscreen){
+  document.exitFullscreen();
+ }
+}
+
+/* ===== RANK REVEAL ===== */
+
+const $=id=>document.getElementById(id);
+let revealing=false,pendingRaw=null,soundOn=false,skipped=false,rejects=[],revealGeneration=0;
+let activeRankPick=null;
+let activeRevealType=null;
+const SKIP={};
+
+const wait=ms=>new Promise((res,rej)=>{
+ if(skipped)return rej(SKIP);
+ const h=()=>{clearTimeout(t);rej(SKIP)};
+ const t=setTimeout(()=>{rejects=rejects.filter(x=>x!==h);res()},ms);
+ rejects.push(h);
+});
+
+function updateHostRankKeys(available=0){
+ for(const n of [3,2,1]){
+  const b=document.getElementById('rankKey'+n);
+  if(!b)continue;
+  b.disabled=n!==available;
+  b.classList.toggle('available',n===available);
+  b.setAttribute('aria-disabled',String(n!==available));
+ }
+ const prompt=document.getElementById('rankKeyPrompt');
+ if(prompt)prompt.textContent=available?`กด ${available} เพื่อเปิดอันดับ`:'กำลังเตรียมพิธี...';
+}
+function rvSkip(){if(!window.liveCanControl?.())return;updateHostRankKeys(0);skipped=true;rejects.slice().forEach(f=>f())}
+document.addEventListener('keydown',e=>{
+ if(!revealing)return;
+ if(e.key==='Escape')rvSkip();
+ if(['1','2','3'].includes(e.key))rvPickRank(Number(e.key));
+});
+
+/* ผู้ดำเนินรายการกดเลขบนแท่นหรือแป้นพิมพ์ 3 → 2 → 1 */
+function rvPickRank(k){
+ if(!window.liveCanControl?.())return;
+ const pick=activeRankPick;
+ if(!pick||!revealing||skipped||pick.rank!==k||pick.runId!==revealGeneration)return;
+ S.tick(k);
+ updateHostRankKeys(0);
+ window.goLivePublish?.('pick',{rank:k});
+ pick.resolve();
+}
+
+function waitForRankPick(k){
+ if(skipped)return Promise.reject(SKIP);
+ const pod=$('pod'+k),btn=pod?.querySelector('.pod-pick');
+ if(!btn)return Promise.reject(new Error('Missing podium '+k));
+ btn.disabled=false;
+ btn.classList.add('ready');
+ $('rvSub').textContent=`พร้อมประกาศอันดับ ${k} — กดเลข ${k} เพื่อเปิดตัวทีม`;
+ $('rvPickHint').textContent=`คลิกเลข ${k} บนแท่น หรือกดเลข ${k} บนแป้นพิมพ์`;
+ $('rvPickHint').classList.add('on');
+ updateHostRankKeys(k);
+ window.goLivePublish?.('await',{rank:k});
+ return new Promise((resolve,reject)=>{
+  const runId=revealGeneration;
+  const cleanup=()=>{
+   rejects=rejects.filter(f=>f!==cancel);
+   if(activeRankPick?.runId===runId)activeRankPick=null;
+   btn.disabled=true;
+   btn.classList.remove('ready');
+   $('rvPickHint').classList.remove('on');
+  };
+  const cancel=()=>{cleanup();reject(SKIP)};
+  activeRankPick={rank:k,runId,resolve:()=>{cleanup();resolve()},cancel};
+  rejects.push(cancel);
+ });
+}
+
+/* RANK AUDIO DISABLED PERMANENTLY — iDekTep / ESSENTIAL.
+   Preserve animation and stage sequencing while generating no sound. */
+function rvToggleSound() {}  // Legacy compatibility only (no visible toggle)
+function initAudio() {}      // Never creates or resumes AudioContext
+function fadeBus() {}        // Nothing to fade
+function pop() {}            // Silent row animation
+const S = Object.freeze({
+  blip(){}, boom(){}, ding(){}, drone(){}, fanfare(){}, heartbeat(){},
+  lock(){}, riser(){}, roll(){}, sparkle(){}, swish(){}, tension(){},
+  tick(){}, whoosh(){}
+});
+
+/* ---------- CONFETTI ---------- */
+
+const cv=$('fx'),cx=cv.getContext('2d');
+
+/* Rank music, chimes, impact and victory synths removed. */
+let parts=[],raf=0;
+
+function burst(n,x,y,spread){
+ const cols=['#ffc400','#ffe27a','#2edcff','#b17dff','#ffffff','#ff9d00'];
+ for(let i=0;i<n;i++){
+  const a=-Math.PI/2+(Math.random()-.5)*spread,s=8+Math.random()*16;
+  parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:6+Math.random()*8,h:4+Math.random()*6,
+   r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:1});
+ }
+ if(!raf)loop();
+}
+
+function loop(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ parts=parts.filter(p=>p.life>0&&p.y<cv.height+40);
+ parts.forEach(p=>{
+  p.vy+=.35;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.004;
+  cx.save();cx.globalAlpha=Math.min(1,p.life*2);
+  cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+  cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();
+ });
+ raf=parts.length?requestAnimationFrame(loop):0;
+ if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* ---------- REVEAL ---------- */
+
+function rankedRows(type='idek'){
+ if(type==='wedo'){
+  /* WEDO แข่งคะแนนรอบเดียว จึงไม่มีเวลาให้ใช้เป็นเกณฑ์หรือแสดงบนเวที */
+  return sortedWedoRows(wedoRaw)
+   .filter(r=>Number.isFinite(num(r.score)))
+   .map(r=>({...r,best:0,rounds:[{score:r.score,time:''}]}));
+ }
+ return cleanIdektep(idektepRaw).map(r=>{
+  const b=bestRound(r.rounds);
+  return {...r,best:b,
+   bs:b>=0?num(r.rounds[b].score):-Infinity,
+   bt:b>=0?toSec(r.rounds[b].time):Infinity};
+ }).filter(r=>r.best>=0)
+ .sort((a,b)=>cmp(b.bs,a.bs)||cmp(a.bt,b.bt));
+}
+
+function scramble(el,final,dur){
+ dur=dur||600;
+ const ch='0123456789ABCDEFGHJKLMNPRSTUVWXYZ#%&';
+ const t0=performance.now();
+ const step=()=>{
+  const p=(performance.now()-t0)/dur;
+  if(p>=1||skipped){el.textContent=final;return;}
+  const n=Math.floor(final.length*p);
+  el.textContent=final.slice(0,n)+[...final.slice(n)].map(c=>/[\s.:\-]/.test(c)?c:ch[Math.random()*ch.length|0]).join('');
+  requestAnimationFrame(step);
+ };
+ step();
+}
+
+/* พวงมาลัยลอเรลวาดด้วย SVG ในไฟล์เดียว ไม่ใช้รูปภายนอก */
+function laurelMarkup(){
+ const leaves=[
+  [118,178,-36],[102,166,-48],[89,150,-60],[79,131,-73],
+  [74,112,-88],[75,94,-103],[82,76,-118],[93,58,-137],[109,44,-153]
+ ];
+ const left=`<path class="stem" d="M142 193 C77 174 45 104 111 37"/>`+
+  leaves.map(([x,y,a])=>`<ellipse class="leaf" cx="${x}" cy="${y}" rx="8" ry="16" transform="rotate(${a} ${x} ${y})"/>`).join('');
+ return `<svg class="laurel" viewBox="0 0 284 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <g>${left}</g><g transform="translate(284 0) scale(-1 1)">${left}</g>
+  <path class="stem" d="M128 190 L156 202 M156 190 L128 202"/>
+ </svg>`;
+}
+
+function buildStage(top){
+ const n=top.length,order=n===3?[2,1,3]:n===2?[2,1]:[1];
+ const isWedo=activeRevealType==='wedo';
+ const f=(cls,t)=>`<div class="${cls}" data-f="${escapeHtml(t)}">${escapeHtml(t)}</div>`;
+ const metal=['','🥇 CHAMPION','🥈 RUNNER-UP','🥉 THIRD PLACE'];
+ $('rvStage').className='rv-stage'+(isWedo?' is-wedo':'');
+ $('rvStage').innerHTML=order.map(k=>{
+  const r=top[k-1],x=r.rounds[r.best];
+  return `
+  <div class="pod p${k}" id="pod${k}">
+   <div class="pod-arch"></div>
+   <div class="beam"></div><div class="shock"></div><div class="pod-halo"></div><div class="pod-rays"></div>
+   <div class="pcard">
+    <div class="medal">${metal[k]}</div>
+    ${f('tn',r.team)}${f('mb',r.member)}
+    <div class="pod-stats${isWedo?' only-score':''}"><span>คะแนน</span>${f('sc',x.score)}${isWedo?'':`<span>เวลา</span>${f('tm',x.time)}`}</div>
+   </div>
+   <div class="pod-figure">
+    ${laurelMarkup()}
+    ${k===1?'<span class="pod-crown">♛</span>':''}
+    <span class="pod-number">?</span>
+   <button type="button" class="pod-pick" onclick="rvPickRank(${k})" disabled
+    aria-label="เปิดเผยทีมอันดับ ${k}"><span class="pick-n">${k}</span><span class="pick-label">กดเปิดอันดับ</span></button>
+    <i class="pod-sparkle s1"></i><i class="pod-sparkle s2"></i>
+   </div>
+   <div class="pod-top"></div>
+   <div class="pblock"><span class="pod-rank-label">${k===1?'GRAND CHAMPION':`RANK 0${k}`}</span></div>
+  </div>`;
+ }).join('');
+}
+
+function flash(o){
+ const f=$('rvFlash');
+ f.style.setProperty('--fo',o);
+ f.style.animation='none';void f.offsetWidth;
+ f.style.animation='flash .9s ease-out';
+}
+
+function shake(){
+ const rv=$('reveal');
+ rv.classList.add('shake');
+ setTimeout(()=>rv.classList.remove('shake'),450);
+}
+
+/* ---------- อันดับ 4-10: โผล่ตามรหัสทีม -> จัดเรียง -> ล็อกอันดับ -> เลือนหาย ---------- */
+
+async function showMid(mid){
+ const runId=revealGeneration;
+ const L=$('rvList'),N=7,last=10;
+ const isWedo=activeRevealType==='wedo';
+ const bt=r=>r.rounds[r.best];
+ const order=[...mid].sort((a,b)=>a.team.localeCompare(b.team,undefined,{numeric:true,sensitivity:'base'}));
+ const pending=Array.from({length:Math.max(0,N-mid.length)},(_,i)=>mid.length+i+4);
+
+ L.className='rv-list on';
+ L.innerHTML=order.map(r=>`
+  <div class="mrow" data-team="${escapeHtml(r.team)}">
+   <b class="mr">?</b>
+   <span class="mn">${escapeHtml(r.team)}</span>
+   <span class="mm">${escapeHtml(r.member)}</span>
+   <span class="ms"><span class="sv">- - -</span>${isWedo?'':'<small class="st">- - -</small>'}</span>
+  </div>`).join('')+pending.map(rank=>`
+  <div class="mrow mrow-pending" data-rank="${rank}">
+   <b class="mr">${rank}</b>
+   <span class="mn">รอผลการแข่งขัน</span>
+   <span class="mm">ยังไม่มีทีมที่ได้อันดับนี้</span>
+   <span class="ms">—<small>ยังไม่ประกาศผล</small></span>
+  </div>`).join('');
+
+ const rows=[...L.children];
+ $('rvSub').textContent='กำลังเปิดอันดับ 4 – 10...';
+ await wait(700);
+
+ /* 1) เข้าฉาก */
+ S.swish();
+ rows.forEach((e,i)=>{
+  e.style.transitionDelay=i*150+'ms';
+  e.classList.add('in');
+  setTimeout(()=>{if(!skipped&&runId===revealGeneration)S.blip(380+i*55)},i*150);
+ });
+ await wait(N*150+900);
+
+ /* 2) จัดเรียง */
+ $('rvSub').textContent=isWedo?'กำลังตรวจสอบคะแนนของแต่ละทีม...':'กำลังตรวจสอบคะแนนและเวลาที่ดีที่สุด...';
+ S.tension(2.4);
+ S.roll(2.4,6,24,.04,.2);
+ S.heartbeat(2.4,.85,.57);
+ await wait(1150);
+
+ const first=new Map(rows.map(e=>[e,e.getBoundingClientRect().top]));
+ const by=new Map(rows.filter(e=>e.dataset.team).map(e=>[e.dataset.team,e]));
+ const placeholders=rows.filter(e=>e.classList.contains('mrow-pending'));
+ [...mid.map(r=>by.get(r.team)),...placeholders].forEach(e=>L.appendChild(e));
+ S.swish();
+ rows.forEach(e=>{
+  e.style.transition='none';
+  e.style.transform=`translateY(${first.get(e)-e.getBoundingClientRect().top}px)`;
+ });
+ void L.offsetWidth;
+ rows.forEach((e,i)=>{
+  e.style.transition=`transform 1.35s cubic-bezier(.34,1.4,.64,1) ${i*65}ms`;
+  e.style.transform='';
+ });
+
+ /* 3) เปิดผลจริงทีละอันดับ เว้นช่วงนานขึ้นเพื่อสร้างความลุ้น */
+ $('rvSub').textContent='ลุ้นผลอันดับ 4 – 10...';
+ const lockStart=1500,lockStep=620;
+ S.heartbeat(1.6+mid.length*.62,.74,.47);
+ mid.forEach((r,k)=>setTimeout(()=>{
+  const e=by.get(r.team);if(!e||skipped||runId!==revealGeneration)return;
+  e.classList.add('lock');
+  e.querySelector('.mr').textContent=k+4;
+  scramble(e.querySelector('.sv'),String(bt(r).score),780);
+  if(!isWedo)scramble(e.querySelector('.st'),String(bt(r).time),780);
+  S.lock(k);
+ },lockStart+k*lockStep));
+ await wait(lockStart+Math.max(0,mid.length-1)*lockStep+1350);
+
+ $('rvSub').textContent=`ผลอันดับ 4 – ${last}`;
+ await wait(3100);
+
+ /* 4) เลือนหาย */
+ S.swish();
+ rows.forEach((e,i)=>{
+  e.style.transition='';
+  e.style.transitionDelay=i*120+'ms';
+  e.classList.add('out');
+ });
+ await wait(950+N*120+350);
+ L.className='rv-list';L.innerHTML='';
+}
+
+async function showPod(k){
+ const runId=revealGeneration;
+ const p=$('pod'+k);
+ S.whoosh();
+ await wait(300);
+ p.classList.remove('tease');
+ p.classList.add('up');
+ window.goLivePublish?.('pod',{rank:k});
+ p.querySelector('.pod-number').textContent=k;
+ $('rvStage').classList.remove('focus');
+ setTimeout(()=>{
+  if(runId===revealGeneration)p.querySelectorAll('[data-f]').forEach(el=>scramble(el,el.dataset.f,k===1?900:650));
+ },250);
+ S.boom(k===1);shake();
+ const rect=p.getBoundingClientRect(),cxp=rect.left+rect.width/2;
+ if(k===1){
+  flash(.84);S.fanfare();
+  setTimeout(()=>{if(runId===revealGeneration)S.sparkle()},700);
+  burst(160,cxp,innerHeight*.55,Math.PI*1.1);
+  setTimeout(()=>{if(runId===revealGeneration){burst(90,innerWidth*.08,innerHeight,.9);burst(90,innerWidth*.92,innerHeight,.9)}},350);
+  setTimeout(()=>{if(runId===revealGeneration)burst(100,cxp,innerHeight*.5,Math.PI)},1400);
+ }else{
+  flash(.3);
+  setTimeout(()=>{if(runId===revealGeneration)S.ding()},300);
+  burst(45,cxp,innerHeight*.6,1.2);
+ }
+}
+
+/* เปิดตัวกลางจออย่างอลังการ แล้วบินกลับไปอยู่บนแท่นประจำอันดับ */
+async function revealCenter(k,r){
+ const runId=revealGeneration;
+ const podium=$('pod'+k),feature=$('rvFeature');
+ const round=r.rounds[r.best];
+ const isWedo=activeRevealType==='wedo';
+ const names={1:'GRAND CHAMPION',2:'RUNNER-UP',3:'THIRD PLACE'};
+ let flight=null;
+ feature.innerHTML=`
+  <div class="rv-feature-glow" aria-hidden="true"></div>
+  <div class="rv-feature-card" id="rvFeatureCard">
+   <div class="rv-feature-medal"><span class="number">${k}</span><span class="word">${names[k]}</span></div>
+   <div class="rv-feature-info">
+    <span class="tag">🏆 ${isWedo?'ESSENTIAL · ':''}GO ROBOT CHALLENGE 2026</span>
+    <div class="winner-name">${escapeHtml(r.team)}</div>
+    <div class="winner-member">${escapeHtml(r.member)}</div>
+    <div class="rv-feature-stats${isWedo?' only-score':''}"><span>คะแนน</span><strong>${escapeHtml(round.score)}</strong>
+     ${isWedo?'':`<span>เวลา</span><strong class="time">${escapeHtml(round.time)}</strong>`}</div>
+   </div>
+  </div>`;
+ feature.className=`rv-feature rank${k} on`;
+ $('rvSub').textContent=`เปิดตัวทีมอันดับ ${k}!`;
+ S.whoosh();S.boom(k===1);shake();flash(k===1?.85:.48);
+ S.sparkle();
+ burst(k===1?190:105,innerWidth*.5,innerHeight*.44,Math.PI*1.35);
+ try{
+  /* เว้นให้ทุกคนอ่านชื่อทีม คะแนน และเวลาอย่างชัดเจน */
+  await wait(k===1?3200:2700);
+  if(runId!==revealGeneration)throw SKIP;
+
+  const card=$('rvFeatureCard');
+  card.style.animation='none';
+  card.style.transform='none';
+  const from=card.getBoundingClientRect();
+  /* การ์ดบนแท่นเริ่มซ่อนด้วย scale(.6): วัดขนาดจริงก่อนคำนวณเส้นทางบิน */
+  const targetCard=podium.querySelector('.pcard');
+  const originalTransform=targetCard.style.transform;
+  targetCard.style.transform='none';
+  const to=targetCard.getBoundingClientRect();
+  targetCard.style.transform=originalTransform;
+  const dx=to.left-from.left,dy=to.top-from.top;
+  const sx=Math.max(.08,to.width/from.width),sy=Math.max(.08,to.height/from.height);
+  $('rvSub').textContent=`อันดับ ${k} กำลังเข้าสู่แท่นรางวัล...`;
+  feature.classList.add('rv-feature-flying');
+  S.swish();S.riser(1.3);
+
+  /* Web Animations ช่วยให้ตำแหน่งปลายทางตรงกับแท่นบนจอทุกขนาด */
+  if(card.animate){
+   flight=card.animate([
+    {transform:'translate3d(0,0,0) scale(1)',opacity:1},
+    {transform:`translate3d(${dx}px,${dy}px,0) scale(${sx},${sy})`,opacity:.84}
+   ],{duration:1900,easing:'cubic-bezier(.3,.04,.18,1)',fill:'forwards'});
+  }else{
+   card.style.transition='transform 1.9s cubic-bezier(.3,.04,.18,1),opacity 1.9s';
+   card.style.transform=`translate3d(${dx}px,${dy}px,0) scale(${sx},${sy})`;
+   card.style.opacity='.84';
+  }
+  await wait(1920);
+  if(runId!==revealGeneration)throw SKIP;
+  await showPod(k);
+  feature.classList.add('fade');
+  await wait(550);
+ }finally{
+  if(flight)flight.cancel();
+  feature.className='rv-feature';
+  feature.innerHTML='';
+ }
+}
+
+async function startReveal(type='idek'){
+ if(revealing)return;
+
+ const all=rankedRows(type),top=all.slice(0,3),mid=all.slice(3,10);
+ if(!top.length){
+  alert(type==='idek'?'ยังไม่มีคะแนน iDekTep สำหรับประกาศอันดับ':'ยังไม่มีผลคะแนน ESSENTIAL สำหรับประกาศอันดับ');
+  return;
+ }
+
+ activeRevealType=type;
+ // Do not spoil ESSENTIAL results when replaying its ceremony.
+ if(type==='wedo'&&wedoRankMode)setWedoRank(false,true);
+ window.goLivePublish?.('start',{type,top:JSON.parse(JSON.stringify(top)),mid:JSON.parse(JSON.stringify(mid)),rankedVisible:rankMode,wedoVisible:wedoRankMode});
+  revealing=true;skipped=false;rejects=[];parts=[];revealGeneration++;
+ $('rankBtn').disabled=true;
+ $('wedoRankBtn').disabled=true;
+
+ initAudio();
+ buildStage(top);
+ updateHostRankKeys(0);
+
+ cv.width=innerWidth;cv.height=innerHeight;
+ const rv=$('reveal');
+ rv.className=type==='wedo'?'show wedo-reveal':'show';
+ $('rvTitle').textContent=type==='wedo'?'ESSENTIAL · TOP 3':'iDekTep · TOP 3';
+ void rv.offsetWidth;rv.classList.add('in');
+ $('rvSub').textContent='กำลังประกาศอันดับ...';
+
+ try{
+  S.drone(top.length===3?50:30);
+  S.tension(3);
+  await wait(900);
+
+  /* เปิดฉาก: เสียงนับถอยหลังหนักแน่นและหัวใจเริ่มเต้น */
+  S.heartbeat(3.1,1,.72);
+  S.roll(3,5,16,.045,.18);
+  for(const n of [3,2,1]){
+   $('rvCount').innerHTML=`<span>${n}</span>`;
+   S.tick(n);
+   await wait(950);
+  }
+  $('rvCount').innerHTML='';
+
+  /* อันดับ 4-10 ก่อน */
+  if(top.length===3){
+   await showMid(mid);
+   $('rvSub').textContent='และนี่คือ TOP 3';
+   S.tension(1.7);
+   S.riser(1.6);
+   $('rvStage').classList.add('on');
+   await wait(1700);
+  }else{
+   $('rvStage').classList.add('on');
+   await wait(500);
+  }
+
+  /* โชว์แท่นว่างก่อน แล้วให้ผู้ดำเนินรายการคลิก 3 → 2 → 1 */
+  for(let k=top.length;k>=1;k--){
+   await waitForRankPick(k);
+   S.heartbeat(k===1?1.7:.9,.69,.43);
+   S.roll(k===1?1.65:.85,7,26,.045,.29);
+   if(k===1){
+    $('rvStage').classList.add('focus','suspense');
+    $('pod1').classList.add('tease');
+    S.riser(1.7);
+   }
+   await wait(k===1?1700:900);
+   $('rvStage').classList.remove('suspense');
+   await revealCenter(k,top[k-1]);
+   $('rvSub').textContent=k===1?'🏆 ขอแสดงความยินดีกับทีมแชมป์! 🏆':`อันดับ ${k} เข้าประจำแท่นแล้ว`;
+   await wait(k===1?800:550);
+  }
+  $('rvSub').textContent='🏆 ขอแสดงความยินดีกับ TOP 3 ทุกทีม! 🏆';
+  await wait(8500);
+
+ }catch(e){
+  if(e!==SKIP)console.error(e);
+ }
+
+ endReveal();
+}
+
+function endReveal(){
+ updateHostRankKeys(0);
+ window.goLivePublish?.('done',{
+  type:activeRevealType,
+  rankedVisible:activeRevealType==='idek'?true:rankMode,
+  wedoVisible:activeRevealType==='wedo'?true:wedoRankMode
+ });
+  const isIdek=activeRevealType==='idek';
+ revealGeneration++;
+ activeRankPick=null;
+ $('rvFeature').className='rv-feature';
+ $('rvFeature').innerHTML='';
+ $('rvPickHint').classList.remove('on');
+ fadeBus();
+ rejects=[];parts=[];
+
+ if(pendingRaw){idektepRaw=pendingRaw;pendingRaw=null;}
+ if(pendingWedoRaw){wedoRaw=pendingWedoRaw;pendingWedoRaw=null;}
+
+ let rows=[];
+ const card=document.querySelector('.board.idek');
+ if(isIdek){
+  const board=$('idektepData');
+  const first=new Map([...board.querySelectorAll('.team')]
+   .map(e=>[e.dataset.team,e.getBoundingClientRect().top]));
+
+  setRank(true);
+  card.classList.add('rank-in');
+
+  /* เฉพาะ iDekTep: แถวเด้งจากลำดับรหัสทีมไปเป็น RANK */
+  rows=[...board.querySelectorAll('.team')];
+  rows.forEach(e=>{
+   const o=first.get(e.dataset.team);
+   if(o==null)return;
+   e.style.transition='none';
+   e.style.transform=`translateY(${o-e.getBoundingClientRect().top}px) scale(.96)`;
+   e.style.opacity='.5';
+  });
+  void board.offsetWidth;
+  rows.forEach((e,i)=>{
+   e.style.transition=`transform 1s cubic-bezier(.34,1.56,.64,1) ${i*45}ms,opacity .4s ${i*45}ms`;
+   e.style.transform='';
+   e.style.opacity='';
+   if(i<10)setTimeout(()=>pop(i),i*45+150);
+  });
+  }else{
+   // Reveal ESSENTIAL scores and actual rank only after the ceremony finishes.
+   setWedoRank(true,true);
+   const board=$('wedoData');
+   board.querySelectorAll('.team').forEach((e,i)=>{
+    e.classList.add('rank-show-in');
+    e.style.animationDelay=`${Math.min(i,12)*65}ms`;
+   });
+  }
+
+ const rv=$('reveal');
+ rv.classList.remove('in');
+ setTimeout(()=>{rv.className='';$('rvCount').innerHTML='';$('rvList').className='rv-list';$('rvList').innerHTML=''},700);
+
+ setTimeout(()=>{
+  if(isIdek)card.classList.remove('rank-in');
+  revealing=false;
+  activeRevealType=null;
+  $('rankBtn').disabled=false;
+  $('wedoRankBtn').disabled=!sortedWedoRows(wedoRaw).some(r=>Number.isFinite(num(r.score)));
+  if(pendingRaw){const p=pendingRaw;pendingRaw=null;renderIdektep(p);}
+  if(pendingWedoRaw){const p=pendingWedoRaw;pendingWedoRaw=null;renderWedo(p);}
+ },isIdek?1300+rows.length*45:750);
+}
+
+function setRank(on){
+ rankMode=on;
+ if(!revealing)window.goLivePublish?.('visibility',{rankedVisible:on});
+  const btn=$('rankBtn');
+ btn.classList.toggle('on',on);
+ btn.textContent=on?'ซ่อนอันดับ':'RANK';
+ renderIdektep();
+}
+
+function toggleRank(){
+ if(!window.liveCanControl?.())return;
+ if(revealing)return;
+ if(rankMode){setRank(false);return;}
+ startReveal('idek');
+}
+
+function toggleWedoRank(){
+ if(!window.liveCanControl?.())return;
+ if(revealing)return;
+ if(wedoRankMode){setWedoRank(false);return;}
+ startReveal('wedo');
+}
+
+
+/* Spectator-only live mirror. Google Sheets remains the canonical score source.
+   The host sends authoritative ceremony snapshots and phase transitions. */
+let liveMirrorSession='',liveMirrorPhase='',liveMirrorPicked=new Set();
+let liveMirrorRunning=new Set();
+let liveMirrorCurrent=null;
+function liveMirrorPod(k){
+ const p=$('pod'+k);if(!p)return;
+ p.classList.remove('tease');p.classList.add('up');
+ const number=p.querySelector('.pod-number');if(number)number.textContent=String(k);
+ const button=p.querySelector('.pod-pick');if(button)button.disabled=true;
+ p.querySelectorAll('[data-f]').forEach(el=>{el.textContent=el.dataset.f||'';});
+}
+function liveMirrorStop(visible){
+ // Clear pending delays/feature animations without triggering admin actions.
+ skipped=true;rejects.slice().forEach(fn=>{try{fn()}catch(e){}});
+ revealGeneration++;rejects=[];activeRankPick=null;
+ $('rvFeature').className='rv-feature';$('rvFeature').innerHTML='';
+ $('rvCount').innerHTML='';$('rvList').className='rv-list';$('rvList').innerHTML='';
+ $('reveal').className='';
+ revealing=false;activeRevealType=null;liveMirrorCurrent=null;
+ liveMirrorRunning.clear();
+ if(pendingRaw){idektepRaw=pendingRaw;pendingRaw=null;}
+ if(pendingWedoRaw){wedoRaw=pendingWedoRaw;pendingWedoRaw=null;}
+ setRank(!!visible);renderWedo();
+}
+function liveMirrorBegin(s){
+ if(!Array.isArray(s.top)||!s.top.length)return;
+ if(revealing)liveMirrorStop(s.rankedVisible);
+ liveMirrorSession=s.sessionId;liveMirrorPhase='';liveMirrorPicked=new Set();
+ liveMirrorRunning.clear();liveMirrorCurrent=null;
+ skipped=false;rejects=[];parts=[];revealGeneration++;
+ revealing=true;activeRevealType=s.type;
+ buildStage(s.top);
+ cv.width=innerWidth;cv.height=innerHeight;
+ const rv=$('reveal');rv.className=s.type==='wedo'?'show wedo-reveal':'show';
+ void rv.offsetWidth;rv.classList.add('in');
+ $('rvStage').classList.add('on');
+ $('rvTitle').textContent=s.type==='wedo'?'ESSENTIAL · TOP 3':'iDekTep · TOP 3';
+ $('rvCount').innerHTML='';
+ if(Array.isArray(s.mid)&&s.mid.length){
+  $('rvList').className='rv-list on';
+  $('rvList').innerHTML=s.mid.map((r,i)=>{
+   const score=r?.rounds?.[r.best]?.score??'-';
+   const time=s.type==='wedo'?'':(r?.rounds?.[r.best]?.time??'-');
+   return `<div class="mrow lock"><b class="mr">${i+4}</b><span class="mn">${escapeHtml(r.team)}</span><span class="mm">${escapeHtml(r.member)}</span><span class="ms">${escapeHtml(score)}<small>${escapeHtml(time)}</small></span></div>`;
+  }).join('');
+ }
+}
+function goLiveApplyState(s){
+ if(document.body.dataset.liveRole!=='viewer'||!s)return;
+ const active=!!s.active&&['start','await','pick','pod'].includes(s.phase);
+ if(!active){
+  if(revealing)liveMirrorStop(s.rankedVisible);
+  else if(rankMode!==!!s.rankedVisible)setRank(!!s.rankedVisible);
+  liveMirrorSession=s.sessionId||liveMirrorSession;
+  return;
+ }
+ if(liveMirrorSession!==s.sessionId||!revealing)liveMirrorBegin(s);
+ if(!revealing)return;
+ const oldPhase=liveMirrorPhase;
+ liveMirrorPhase=s.phase;
+ const shown=Array.isArray(s.revealed)?s.revealed.map(Number):[];
+ for(const k of shown){if(!liveMirrorRunning.has(k))liveMirrorPod(k);}
+ if(s.phase==='start'){
+  $('rvSub').textContent='กำลังเข้าสู่พิธีประกาศอันดับ...';
+ }else if(s.phase==='await'){
+  $('rvList').className='rv-list';
+  $('rvSub').textContent=`พร้อมประกาศอันดับ ${s.rank} · รอสัญญาณจากเวที`;
+ }else if(s.phase==='pick'){
+  $('rvList').className='rv-list';
+  const k=Number(s.rank);
+  if(!liveMirrorPicked.has(k)&&!shown.includes(k)){
+   liveMirrorPicked.add(k);liveMirrorRunning.add(k);
+   const record=Number(revealGeneration);
+   const r=s.top?.[k-1];
+   if(r&&r.rounds&&r.rounds[r.best]){
+    Promise.resolve().then(()=>revealCenter(k,r)).catch(e=>{if(e!==SKIP)console.warn('Mirror animation',e)}).finally(()=>{
+     liveMirrorRunning.delete(k);
+     if(record===revealGeneration&&revealing)liveMirrorPod(k);
+    });
+   }else{liveMirrorRunning.delete(k);liveMirrorPod(k);}
+  }
+ }else if(s.phase==='pod'){
+  $('rvList').className='rv-list';
+  if(!liveMirrorRunning.has(Number(s.rank)))liveMirrorPod(Number(s.rank));
+  $('rvSub').textContent=`อันดับ ${s.rank} เข้าประจำแท่นแล้ว`;
+ }
+}
+window.goLiveApplyState=goLiveApplyState;
+
+loadAll();
+
+</script>
+<script src="rank-host.js?v=20261030-v6-urlready" onerror="window.GO_ROBOT_HOST_JS_ERROR=true"></script>
+<script>
+// เฉพาะเว็บหลัก: ต้องกด RANK และเลขบนเครื่องหลักได้เสมอ แม้การซิงก์ยังไม่ได้ตั้งค่า
+// เว็บผู้ชมใช้ไฟล์ watch.html และไม่มีปุ่มควบคุม
+if(document.body.dataset.liveRole==='admin'){
+ window.liveCanControl=()=>true;
+ if(typeof window.goLivePublish!=='function'){
+  const note=document.querySelector('.live-state-indicator')||document.createElement('div');
+  note.className='live-state-indicator';
+  note.style.borderColor='#fbbf24';
+  note.style.color='#ffe7a3';
+  note.textContent=window.GO_ROBOT_HOST_JS_ERROR
+   ? '⚠ เปิด RANK ในเครื่องนี้ได้ · ไม่พบไฟล์ rank-host.js (มือถือยังไม่ซิงก์)'
+   : '⚠ เปิด RANK ในเครื่องนี้ได้ · ยังไม่ได้ตั้งค่า RANK_API / RANK_KEY (มือถือยังไม่ซิงก์)';
+  if(!note.isConnected)document.body.appendChild(note);
+ }
+}
+</script>
+</body>
+</html>
