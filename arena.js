@@ -1,6 +1,18 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const config = window.arenaConfig;
+const previousURL='https://script.google.com/macros/s/AKfycbyW5ETY1czEn7LuM8Dxl_-V4LUYMJwg-sBuP4En7TfW3zHYFf6iROtvID6fRE032dxl/exec';
+const previous=new URLSearchParams(location.search).get('source')==='previous';
+const sourceBar=document.createElement('div');
+sourceBar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:10px 14px;margin-bottom:15px;background:#292335;color:#ffda7c;border-radius:9px;font-size:14px';
+const notice=document.createElement('span'),switchSource=document.createElement('a');
+switchSource.style.cssText='color:#53f4d5;text-decoration:underline;font-weight:bold';
+switchSource.href=previous?'tournament.html':'tournament.html?source=previous';
+switchSource.textContent=previous?'กลับไปใช้ชีตใหม่':'ดูสายจากชีตเดิม';
+notice.textContent=previous?'กำลังดูข้อมูลจากชีตเดิม • ตรวจสอบรุ่นการแข่งขันก่อนใช้':'';
+sourceBar.append(notice,switchSource);
+sourceBar.hidden=!previous;
+$('board').prepend(sourceBar);
 const node = (tag, cls, text) => {
   const n=document.createElement(tag);
   n.className=cls;
@@ -106,16 +118,20 @@ try{
 }catch{}
 async function scores(){
   try{
-    const response=await fetch(config.main+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(11000)});
+    const response=await fetch((previous?previousURL:config.main)+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(11000)});
     const d=await response.json();
     if(!response.ok||d.success===false||!d.tournament)throw Error();
     data=d.tournament;
+    const count=Object.keys(data).filter(k=>/^qf[1-8]$/.test(k)&&clean(data[k])).length;
+    const empty=!places.slice(1).some(k=>clean(data[k])) && !Object.keys(data).some(k=>/^(qf|sf|final|third)\d+$/.test(k)&&clean(data[k]));
+    sourceBar.hidden=!previous&&!empty;
+    if(!previous&&empty)notice.textContent='ชีตใหม่ยังไม่ส่งชื่อทีม • ตรวจแท็บ Tournament ช่อง A2:A9 ให้เป็น qf1 ถึง qf8 และใส่ชื่อทีมใน B2:B9';
     draw();
     checkAnnouncement();
     liveUrl=String(d.youtube||config.youtube||'').trim();
     renderStream();
-    $('health').textContent='● อัปเดต '+new Date().toLocaleTimeString('th-TH');
-    $('health').className='ok';
+    $('health').textContent=(previous?'ชีตเดิม • ':'')+(empty?'เชื่อมต่อแล้ว • ยังไม่มีข้อมูลสายแข่งขัน':'รอบ 8 ทีม '+count+'/8 • อัปเดต '+new Date().toLocaleTimeString('th-TH'));
+    $('health').className=empty?'':'ok';
   }catch{
     $('health').className='';
     $('health').textContent='ติดต่อชีตไม่ได้ • กำลังลองใหม่';
@@ -152,10 +168,11 @@ function youtubeId(value){
   }catch{}
   return /^[\w-]{11}$/.test(id||'')?id:'';
 }
+let incoming=null,watching=false;
 let streamId='';
 function renderStream(){
   const value=liveUrl||config.youtube;
-  const id=local||$('live').hidden?'':youtubeId(value);
+  const id=watching||local||$('live').hidden?'':youtubeId(value);
   if(id!==streamId){
     streamId=id;
     $('player').replaceChildren();
@@ -169,13 +186,16 @@ function renderStream(){
     }
   }
   $('player').hidden=!id;
-  $('waiting').hidden=!!id||!!local;
-  $('video').hidden=$('bug').hidden=$('stop').hidden=!local;
+  $('waiting').hidden=!!id||!!local||!!incoming;
+  $('video').hidden=$('bug').hidden=!(local||incoming);
+  $('stop').hidden=!local;
+  document.querySelector('.tools').hidden=watching;
   $('camera').hidden=!!local;
   $('devices').hidden=!local||$('devices').length<2;
-  $('message').textContent=value&&!id?'ตรวจสอบลิงก์ YouTube Live':'รอสัญญาณจากสนาม';
+  $('message').textContent=watching?'กำลังรอภาพจากครู':value&&!id?'ตรวจสอบลิงก์ YouTube Live':'รอสัญญาณจากสนาม';
 }
 function release(){
+  window.closeBroadcast?.();
   cameraToken++;
   local?.getTracks().forEach(track=>track.stop());
   local=null;
@@ -190,12 +210,13 @@ async function startCamera(device){
   try{
     if(!navigator.mediaDevices?.getUserMedia)throw Error();
     const stream=await navigator.mediaDevices.getUserMedia({
-      video:device?{deviceId:{exact:device}}:{width:{ideal:1920},height:{ideal:1080}},audio:false
+      video:device?{deviceId:{exact:device}}:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}},audio:false
     });
     if(token!==cameraToken){stream.getTracks().forEach(track=>track.stop());return}
     local=stream;
+    window.previewReady?.();
     $('camera').textContent='เปิดกล้องเครื่องนี้';
-    document.querySelector('.tools span').textContent='กล้องเครื่องนี้แสดงเฉพาะจอนี้ ไม่ส่งภาพหรือเสียงออกไป';
+    document.querySelector('.tools span').textContent='ภาพตัวอย่าง • กดเริ่มถ่ายทอดสดเพื่อส่งภาพให้ผู้มีรหัสห้อง ไม่มีเสียง';
     const track=stream.getVideoTracks()[0];
     track.onended=()=>{if(local===stream)release()};
     $('video').srcObject=stream;
@@ -218,7 +239,7 @@ $('camera').onclick=()=>startCamera();
 $('devices').onchange=e=>startCamera(e.target.value);
 $('stop').onclick=release;
 function view(){
-  const live=location.hash==='#live';
+  const live=location.hash.split('?')[0]==='#live';
   $('board').hidden=live;
   $('live').hidden=!live;
   $('heading').textContent=live?'LIVE ARENA':'TOURNAMENT';

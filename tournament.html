@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GO ROBOT • Tournament Arena</title>
-<link rel="stylesheet" href="arena.css">
+<link rel="stylesheet" href="arena.css?v=rtc1">
 <script defer src="arena-config.js"></script>
-<script defer src="arena.js"></script>
+<script defer src="peerjs.min.js"></script>
+<script defer src="arena.js?v=rtc1"></script>
+<script defer src="broadcast.js"></script>
 </head>
 <body>
 <header>
@@ -21,12 +23,20 @@
 <div id="medals"></div>
 </section>
 <section id="live" hidden>
+<div class="rtcbar">
+<form id="join"><input id="room" placeholder="รหัสห้องจากครู" aria-label="รหัสห้องจากครู" maxlength="12" autocomplete="off" spellcheck="false" required><button>เข้าชมสด</button></form>
+<button id="leave" hidden>ออกจากห้อง</button>
+<button id="send" hidden>เริ่มถ่ายทอดสด</button>
+<button id="end" hidden>หยุดถ่ายทอดสด</button>
+<strong id="code" hidden></strong><button id="copy" hidden>คัดลอกลิงก์ผู้ชม</button>
+<span id="rtcStatus" role="status">ผู้ชมเปิดลิงก์หรือใส่รหัสห้อง • ครูเปิดกล้องด้านล่าง</span>
+</div>
 <div id="screen">
-<div id="waiting"><svg width="72" height="72" viewBox="0 0 60 60" stroke="currentColor" stroke-width="3" fill="none"><rect x="4" y="14" rx="6" width="34" height="32"/><path d="m38 25 17-9v28L38 34z"/></svg><h2 id="message">รอสัญญาณจากสนาม</h2><p id="detail">เมื่อผู้จัดเพิ่มลิงก์ถ่ายทอดสด ภาพจะปรากฏที่นี่</p></div>
+<div id="waiting"><svg width="72" height="72" viewBox="0 0 60 60" stroke="currentColor" stroke-width="3" fill="none"><rect x="4" y="14" rx="6" width="34" height="32"/><path d="m38 25 17-9v28L38 34z"/></svg><h2 id="message">รอสัญญาณจากสนาม</h2><p id="detail">ใส่รหัสห้องด้านบน หรือเปิดลิงก์ถ่ายทอดสดจากครู</p></div>
 <video id="video" muted autoplay playsinline hidden></video><div id="player" hidden></div>
 <div id="bug" hidden>● &nbsp; FIELD CAM</div>
 </div>
-<div class="tools"><button id="camera">เปิดกล้องเครื่องนี้</button><select id="devices" hidden aria-label="เลือกกล้อง"></select><button id="stop" hidden>ปิดกล้อง</button><span>กล้องเครื่องนี้แสดงเฉพาะจอนี้ ไม่ส่งภาพหรือเสียงออกไป</span></div>
+<div class="tools"><button id="camera">ครู • เปิดกล้องตัวอย่าง</button><select id="devices" hidden aria-label="เลือกกล้อง"></select><button id="stop" hidden>ปิดกล้อง</button><span>ยังไม่ส่งภาพจนกว่าจะกดเริ่มถ่ายทอดสด • ไม่ใช้ไมโครโฟน</span></div>
 </section>
 <footer><a href="watch.html#tn">← กลับหน้าคะแนน</a><button id="replay" hidden>ดูเอฟเฟกต์ผู้ชนะอีกครั้ง</button><span id="rankStatus"></span></footer>
 </main>
